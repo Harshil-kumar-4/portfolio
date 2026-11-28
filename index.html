@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Harshil Kumar // DevOps — Cloud, SRE &amp; AI Systems Engineer</title>
+<meta name="description" content="Pindikuru Harshil Kumar — DevOps, Cloud & AI Systems Engineer. Reliability-constrained FinOps control plane, Terrakit intent-driven multi-cloud IaC planner, Azure automation, and DevSecOps." />
+
+<!-- Theme applied before paint to prevent flash -->
+<script>
+  (function () {
+    var saved = localStorage.getItem("theme");
+    var wantsDark = saved ? saved === "dark" : true;
+    document.documentElement.classList.toggle("dark", wantsDark);
+  })();
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css" />
+</head>
+<body class="font-body antialiased">
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<!-- ============ SVG ICON SPRITE (inline — zero external icon CDN) ============ -->
+<svg class="svg-sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M4.6 4.6l1.7 1.7M17.7 17.7l1.7 1.7M2.5 12h2.4M19.1 12h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16M14 6l6 6-6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 19h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.5c.5.1.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.93 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.83-2.35 4.68-4.58 4.92.36.32.68.94.68 1.9v2.82c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 10.5v6M7.5 7.8v.02M11.5 16.5v-3.6c0-1.4.9-2.4 2.2-2.4 1.3 0 2.3 1 2.3 2.4v3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h3.2l1.3 4.3-2 1.5a12 12 0 0 0 6.7 6.7l1.5-2 4.3 1.3V19a2 2 0 0 1-2.2 2A16 16 0 0 1 3 5.2 2 2 0 0 1 5 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rss" viewBox="0 0 24 24"><path d="M5 5c7.7 0 14 6.3 14 14M5 11.5A7.5 7.5 0 0 1 12.5 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="6" cy="18" r="1.6" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M5.5 15H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v.5" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-checks" viewBox="0 0 24 24"><path d="M2 12.5l4.5 4.5L15 8.5M9.5 17l2.5 2.5L22 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M7 9l3 3-3 3M13 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="1.5" stroke="currentColor" stroke-width="1.7"/><rect x="10" y="10" width="4" height="4" stroke="currentColor" stroke-width="1.5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 13l9 5 9-5M3 17.5l9 5 9-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-boxes" viewBox="0 0 24 24"><path d="M12 2l4.5 2.6v5.2L12 12.4l-4.5-2.6V4.6L12 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12.4v6.2M12 18.6l-5-2.9v-4.8M12 18.6l5-2.9v-4.8" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="5" cy="6" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="6" r="2.2" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="18" r="2.2" stroke="currentColor" stroke-width="1.6"/><path d="M6.9 7.2L11 16M17.1 7.2L13 16M7.2 6h9.6" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-git-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="19" r="2" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="9" r="2" stroke="currentColor" stroke-width="1.7"/><path d="M6 7v10M6 12c0-4 6-3.5 12-3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l2-7 4 14 2-7h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.5-8.97A5.5 5.5 0 0 1 17.2 8.1 4 4 0 0 1 17 18H7Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+    <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 12.5L7 21l5-2.5L17 21l-1.5-8.5" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.7"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M6 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M12 3v5M9 13.5v1M15 13.5v1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M2 12h2M20 12h2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.6"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-grad" viewBox="0 0 24 24"><path d="M2 9.5L12 4l10 5.5-10 5.5L2 9.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 12v5c0 1.6 2.7 3 6 3s6-1.4 6-3v-5M22 9.5v6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><path d="M7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3L2.5 19.5h19L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9.5v4.5M12 16.8v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="6" r="2" fill="var(--bg-surface)" stroke="currentColor" stroke-width="1.6"/><circle cx="15" cy="12" r="2" fill="var(--bg-surface)" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="18" r="2" fill="var(--bg-surface)" stroke="currentColor" stroke-width="1.6"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ AMBIENT BACKGROUND ============ -->
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<div class="bg-layer" aria-hidden="true">
+  <div class="bg-grid"></div>
+  <div class="bg-aurora bg-aurora--one"></div>
+  <div class="bg-aurora bg-aurora--two"></div>
+</div>
+<div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar" id="navbar">
+  <nav class="nav-inner" aria-label="Primary">
+    <a href="#home" class="nav-logo">
+      HARSHIL KUMAR <span class="nav-logo__accent">// DEVOPS</span>
+    </a>
+
+    <ul class="nav-menu" id="navMenu">
+      <li><a href="#finops" class="nav-link">FinOps</a></li>
+      <li><a href="#blog" class="nav-link">Blog</a></li>
+      <li><a href="#experience" class="nav-link">Experience</a></li>
+      <li><a href="#terrakit" class="nav-link">Terrakit</a></li>
+      <li><a href="#hackathons" class="nav-link">Hackathons</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li>
+        <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--resume">
+          <svg class="icon icon-sm"><use href="#i-download"/></svg> Resume
+        </a>
+      </li>
+    </ul>
+
+    <div class="nav-actions">
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle light and dark theme" aria-pressed="false">
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="nav-toggle icon-btn" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Toggle navigation menu">
+        <svg class="icon" id="navToggleIcon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ 01. PROFILE HERO SECTION ============ -->
+  <section class="hero" id="home">
+    <div class="section-inner">
+
+      <div class="hero-top">
+        <p class="eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Starting with the ticket, designing for the problem behind it
+        </p>
+      </div>
+
+      <div class="hero-stage">
+        <!-- Left: Identity & Thesis -->
+        <div class="hero-identity">
+          <h1 class="hero-name">Pindikuru<br/>Harshil Kumar</h1>
+          <p class="hero-title">Associate Software Engineer <span class="hero-title__divider">—</span> DevOps &amp; Cloud-AI Systems</p>
+          <p class="hero-typed" aria-live="polite">
+            <span class="hero-typed__prefix">//</span>
+            <span id="typedRole"></span><span class="hero-typed__cursor" aria-hidden="true">|</span>
+          </p>
+          <p class="hero-summary">
+            I stay rooted in cloud infrastructure, SRE, and DevSecOps—while building deterministic,
+            AI-assisted tooling that solves real developer and platform pain points. I do not want to live
+            inside a ticket queue; I question why systems fail, where human judgment gets bottlenecked,
+            and how to encode production safety into software teams can actually trust.
+          </p>
+          <blockquote class="hero-thesis">
+            AI reasons. Deterministic systems calculate. Policies and safety gates decide.
+          </blockquote>
+          <div class="hero-cta">
+            <a href="#finops" class="btn btn--primary">
+              Explore Flagship Work <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
+            </a>
+            <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+              <svg class="icon icon-sm"><use href="#i-download"/></svg> Resume PDF
+            </a>
+            <a href="#contact" class="btn btn--ghost">
+              <svg class="icon icon-sm"><use href="#i-mail"/></svg> Contact
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Orbital Portrait + Clickable Floating Bubbles -->
+        <div class="hero-orbit-wrap" aria-label="Profile portrait and quick links">
+          <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+          <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+          <div class="orbit-glow" aria-hidden="true"></div>
+
+          <div class="portrait-frame">
+            <img src="profile.jpg" alt="Pindikuru Harshil Kumar — DevOps and Cloud-AI Systems Engineer" class="portrait-img" width="480" height="480" />
+            <span class="portrait-status">
+              <span class="pulse-dot" aria-hidden="true"></span> Open to high-impact roles
+            </span>
+          </div>
+
+          <!-- Floating Clickable Orbital Bubbles -->
+          <a href="https://www.linkedin.com/in/harshil-kumar-pindikuru-267b12250/" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--linkedin" aria-label="LinkedIn Profile">
+            <svg class="icon"><use href="#i-linkedin"/></svg>
+            <span class="orbit-bubble__label">LinkedIn</span>
+          </a>
+
+          <a href="https://github.com/Harshil-kumar-4" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--github" aria-label="GitHub Profile">
+            <svg class="icon"><use href="#i-github"/></svg>
+            <span class="orbit-bubble__label">GitHub</span>
+          </a>
+
+          <a href="https://harshils.hashnode.dev/" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--blog" aria-label="Hashnode Blog">
+            <svg class="icon"><use href="#i-rss"/></svg>
+            <span class="orbit-bubble__label">Blog</span>
+          </a>
+
+          <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--resume" aria-label="Download Resume PDF">
+            <svg class="icon"><use href="#i-download"/></svg>
+            <span class="orbit-bubble__label">Resume</span>
+          </a>
+
+          <a href="#contact" class="orbit-bubble orbit-bubble--mail" aria-label="Contact Harshil">
+            <svg class="icon"><use href="#i-mail"/></svg>
+            <span class="orbit-bubble__label">Contact</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Interactive Mindset Loop — Open-Canvas Rotating 4-Slice Donut -->
+      <div class="mindset-section" aria-labelledby="mindsetTitle">
+        <div class="mindset-section__head">
+          <div>
+            <p class="console-eyebrow" id="mindsetTitle">Engineering Mindset // Interactive Loop</p>
+            <p class="console-sub">Click any slice on the rotating wheel to inspect how I turn friction into reliable systems.</p>
+          </div>
+          <span class="console-hint">auto-rotating · pauses on hover</span>
+        </div>
+
+        <div class="mindset-grid mindset-grid--donut">
+          <!-- Left: Large, Thick, Clean 4-Slice SVG Donut (Numbers only in slices, Key value only in center) -->
+          <div class="donut-stage" id="donutStage">
+            <div class="donut-pointer" aria-hidden="true"></div>
+            <svg class="donut-svg" viewBox="0 0 360 360" role="tablist" aria-label="Engineering mindset wheel">
+              <defs>
+                <linearGradient id="sliceActiveGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#38BDF8" />
+                  <stop offset="100%" stop-color="#22C55E" />
+                </linearGradient>
+              </defs>
+
+              <g class="donut-rotor" id="donutRotor">
+                <!-- Slice 0: Top (rounded annular sector, R=154, r=86, fillet=12) -->
+                <g class="donut-slice is-active" data-phase="0" role="tab" tabindex="0" aria-selected="true" aria-label="Phase 01: Notice the Gap">
+                  <path class="donut-slice__arc" d="M 83.22 60.21 A 154.0 154.0 0 0 1 276.78 60.21 Q 285.81 68.11 277.57 76.83 L 247.33 108.80 Q 239.09 117.51 229.82 109.90 A 86.0 86.0 0 0 0 130.18 109.90 Q 120.91 117.51 112.67 108.80 L 82.43 76.83 Q 74.19 68.11 83.22 60.21 Z" />
+                  <g class="donut-slice__label" transform="translate(180, 60)">
+                    <text class="donut-num" y="7">01</text>
+                  </g>
+                </g>
+
+                <!-- Slice 1: Right -->
+                <g class="donut-slice" data-phase="1" role="tab" tabindex="0" aria-selected="false" aria-label="Phase 02: Find the Constraint">
+                  <path class="donut-slice__arc" d="M 299.79 83.22 A 154.0 154.0 0 0 1 299.79 276.78 Q 291.89 285.81 283.17 277.57 L 251.20 247.33 Q 242.49 239.09 250.10 229.82 A 86.0 86.0 0 0 0 250.10 130.18 Q 242.49 120.91 251.20 112.67 L 283.17 82.43 Q 291.89 74.19 299.79 83.22 Z" />
+                  <g class="donut-slice__label" transform="translate(300, 180)">
+                    <text class="donut-num" y="7">02</text>
+                  </g>
+                </g>
+
+                <!-- Slice 2: Bottom -->
+                <g class="donut-slice" data-phase="2" role="tab" tabindex="0" aria-selected="false" aria-label="Phase 03: Engineer Guardrails">
+                  <path class="donut-slice__arc" d="M 276.78 299.79 A 154.0 154.0 0 0 1 83.22 299.79 Q 74.19 291.89 82.43 283.17 L 112.67 251.20 Q 120.91 242.49 130.18 250.10 A 86.0 86.0 0 0 0 229.82 250.10 Q 239.09 242.49 247.33 251.20 L 277.57 283.17 Q 285.81 291.89 276.78 299.79 Z" />
+                  <g class="donut-slice__label" transform="translate(180, 300)">
+                    <text class="donut-num" y="7">03</text>
+                  </g>
+                </g>
+
+                <!-- Slice 3: Left -->
+                <g class="donut-slice" data-phase="3" role="tab" tabindex="0" aria-selected="false" aria-label="Phase 04: Question It Again">
+                  <path class="donut-slice__arc" d="M 60.21 276.78 A 154.0 154.0 0 0 1 60.21 83.22 Q 68.11 74.19 76.83 82.43 L 108.80 112.67 Q 117.51 120.91 109.90 130.18 A 86.0 86.0 0 0 0 109.90 229.82 Q 117.51 239.09 108.80 247.33 L 76.83 277.57 Q 68.11 285.81 60.21 276.78 Z" />
+                  <g class="donut-slice__label" transform="translate(60, 180)">
+                    <text class="donut-num" y="7">04</text>
+                  </g>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Clean Borderless Center Key Display (no inner circle, no duplicate number) -->
+            <div class="donut-center" aria-hidden="true">
+              <span class="donut-center__title" id="donutHubTitle">Notice</span>
+              <span class="donut-center__tag" id="donutHubTag">Friction</span>
+            </div>
+          </div>
+
+          <!-- Right: Open Editorial Readout (zero boxes) -->
+          <div class="mindset-readout" id="mindsetReadout" aria-live="polite">
+            <div class="mindset-readout__meta">
+              <span class="mindset-phase-pill" id="mindsetPhaseBadge">Phase 01 · Friction</span>
+              <span class="mindset-readout__context" id="mindsetContext">Applied in: FinOps &amp; Terrakit</span>
+            </div>
+            <h3 id="mindsetHeadline">Spot what is repetitive, fragile, or quietly ignored</h3>
+            <p id="mindsetDesc">Tickets usually treat symptoms. Whether it is cloud cost alerts nobody trusts or multi-cloud Terraform variables drifting across tiers, I look for the structural reason engineers hesitate.</p>
+            <div class="mindset-proof">
+              <span class="mindset-proof__label">In practice</span>
+              <p id="mindsetExample">After manually reclaiming $13,400+ on Azure, I noticed static tools flag low CPU without checking if a service is in a crash loop.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ 02. FINOPS HERO SECTION ============ -->
+  <section class="finops" id="finops">
+    <div class="section-inner">
+      <div class="section-head-row reveal" data-reveal>
+        <div>
+          <p class="section-eyebrow">Flagship Personal Architecture // Day-2 Cloud Economics</p>
+          <h2 class="section-title shift-title">
+            <span class="shift-title__from">Every tool finds waste.</span>
+            <svg class="icon shift-title__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <span class="sr-only">to</span>
+            <span class="shift-title__to">None prove what is safe to change.</span>
+          </h2>
+          <p class="section-sub">
+            An independent, reliability-constrained <strong>FinOps Execution Control Plane</strong> built from first principles.
+            It sits between "we found idle spend" and "the change shipped safely, held in production, and reconciled against the invoice."
+          </p>
+        </div>
+        <div class="finops-pill-badge">
+          <span class="badge badge--live">Personal Project · Private Codebase</span>
+          <span class="finops-pill-badge__note">Live walkthrough available on request</span>
+        </div>
+      </div>
+
+      <!-- Interactive Safety Gate Simulator -->
+      <div class="sim-card reveal" data-reveal data-spotlight>
+        <div class="sim-card__top">
+          <div>
+            <p class="console-eyebrow">Interactive Control-Plane Preview</p>
+            <h3>Test how the fail-closed SRE Safety Gate decides</h3>
+            <p class="sim-card__sub">Pick a live workload scenario to watch the 3-layer contract evaluate it—without trusting LLM arithmetic or blind CPU averages.</p>
+          </div>
+          <div class="sim-tabs" role="tablist" aria-label="FinOps workload scenarios">
+            <button type="button" class="sim-tab is-active" role="tab" aria-selected="true" data-finops-case="safe">
+              <span class="dot dot--emerald"></span> Healthy Idle Service
+            </button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-finops-case="crash">
+              <span class="dot dot--red"></span> Crash-Looping Service
+            </button>
+            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-finops-case="blind">
+              <span class="dot dot--amber"></span> Telemetry Timeout (403)
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Stage Animated Pipeline -->
+        <ol class="pipeline-strip" id="finopsPipeline">
+          <li class="pipe-node is-pass">
+            <span class="pipe-node__step">01</span>
+            <span class="pipe-node__title">Rollup &amp; Detect</span>
+            <span class="pipe-node__val" id="fpStep1">P95 CPU 9% · RAM 31%</span>
+          </li>
+          <li class="pipe-node is-pass">
+            <span class="pipe-node__step">02</span>
+            <span class="pipe-node__title">Decimal Pricing</span>
+            <span class="pipe-node__val" id="fpStep2">NUMERIC(24,9) · -$312/mo</span>
+          </li>
+          <li class="pipe-node is-pass" id="fpGateNode">
+            <span class="pipe-node__step">03</span>
+            <span class="pipe-node__title">Independent SRE Gate</span>
+            <span class="pipe-node__val" id="fpStep3">0 OOMs · SLO 99.98%</span>
+          </li>
+          <li class="pipe-node is-pass" id="fpExecNode">
+            <span class="pipe-node__step">04</span>
+            <span class="pipe-node__title">GitOps &amp; Canary</span>
+            <span class="pipe-node__val" id="fpStep4">PR + Inverse Rollback</span>
+          </li>
+          <li class="pipe-node is-pass" id="fpAuditNode">
+            <span class="pipe-node__step">05</span>
+            <span class="pipe-node__title">Invoice Outcome</span>
+            <span class="pipe-node__val" id="fpStep5">Realized ($0.00 var)</span>
+          </li>
+        </ol>
+
+        <div class="sim-verdict" id="finopsVerdict" aria-live="polite">
+          <div class="sim-verdict__badge-wrap">
+            <span class="verdict-pill verdict-pill--approve" id="fpVerdictPill">APPROVED · A2 GITOPS PR</span>
+            <span class="sim-verdict__rule" id="fpRule">Contract: AI reasons · Decimal calculates · Safety gate holds veto</span>
+          </div>
+          <p id="fpVerdictText">Steady low utilization across 14 days with zero exception spikes and healthy memory headroom. Deterministic Decimal engine prices the step-down; customer CI runs preflight, canary, and inverse rollback protection.</p>
+        </div>
+      </div>
+
+      <!-- 3-Layer Contract Pillars -->
+      <div class="contract-grid reveal" data-reveal>
+        <article class="contract-card" data-spotlight>
+          <span class="contract-card__num">01 // REASONING</span>
+          <h3>Bounded Domain Agents</h3>
+          <p>Seven single-purpose agents inspect topologies, anomalies, and JIT exception logs—reading compressed rollups instead of dumping raw time-series into prompts.</p>
+        </article>
+        <article class="contract-card" data-spotlight>
+          <span class="contract-card__num">02 // DETERMINISM</span>
+          <h3>Zero LLM Financial Math</h3>
+          <p>Fixed-point <code>Decimal</code> pricing engines, MILP commitment optimization, and FOCUS 1.4 <code>InvoiceDetail</code> reconciliation down to $0.00 variance.</p>
+        </article>
+        <article class="contract-card" data-spotlight>
+          <span class="contract-card__num">03 // SAFETY VETO</span>
+          <h3>Fail-Closed Governance</h3>
+          <p>Independent SRE gates enforce SLO error budgets, guest RAM floors, and crash-loop blocks. Blocking is a first-class success outcome; missing data fails closed.</p>
+        </article>
+      </div>
+
+      <!-- Eye-Catching Story CTA + Private Demo Request -->
+      <div class="finops-spotlight-cta reveal" data-reveal>
+        <div class="finops-spotlight-cta__copy">
+          <p class="console-eyebrow">Want the full architecture, trade-offs &amp; failure modes?</p>
+          <h3>The full FinOps Control Plane story lives in its own interactive showcase.</h3>
+          <p>Rather than cramming 10 iterations of architecture, safety gates, and evidence into a portfolio section, I wrote the complete deep-dive as a standalone product story.</p>
+        </div>
+        <div class="finops-spotlight-cta__actions">
+          <a href="https://harshil-kumar-4.github.io/FinOps-story/" target="_blank" rel="noopener noreferrer" class="btn btn--story-hero">
+            <span>Explore the Product Story</span>
+            <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a href="#contact" class="btn btn--ghost" id="requestDemoBtn">
+            <svg class="icon icon-sm"><use href="#i-terminal"/></svg> Request Live Walkthrough
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 03. BLOG HERO SECTION (EDITORIAL PUBLICATION LAYOUT) ============ -->
+  <section class="blog-series" id="blog">
+    <div class="section-inner">
+      <div class="section-head-row reveal" data-reveal>
+        <div>
+          <p class="section-eyebrow">Technical Writing // Hashnode</p>
+          <h2 class="section-title">What I'm learning, written down cleanly</h2>
+          <p class="section-sub">I write to pressure-test my own mental models—turning cloud operations, agentic architecture, and AI-era engineering judgment into readable systems essays.</p>
+        </div>
+        <a href="https://harshils.hashnode.dev/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+          All Articles on Hashnode <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
+        </a>
+      </div>
+
+      <div class="editorial-list">
+        <!-- Editorial Feature 01 -->
+        <article class="editorial-item reveal" data-reveal>
+          <div class="editorial-item__body">
+            <div class="editorial-item__top">
+              <span class="editorial-num">01</span>
+              <span class="badge badge--accent">Featured Essay</span>
+              <span class="series-card__source">Systems Thinking · Hashnode</span>
+            </div>
+            <h3>
+              <a href="https://harshils.hashnode.dev/understanding-before-implementation-ai-era" target="_blank" rel="noopener noreferrer" class="editorial-title-link">
+                Understanding Before Implementation in the AI Era
+              </a>
+            </h3>
+            <p class="editorial-excerpt">When AI can generate an endpoint, a query, or a pipeline in seconds, it is easy to mistake generating code for understanding a system. An argument for building a mental model first and keeping engineering judgment in the loop even when code is nearly free.</p>
+            <div class="editorial-takeaways">
+              <span>Mental models first</span>
+              <span>AI-era judgment</span>
+              <span>FinOps worked example</span>
+            </div>
+            <div class="editorial-actions">
+              <a href="https://harshils.hashnode.dev/understanding-before-implementation-ai-era" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                Read the Essay <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
+              </a>
+            </div>
+          </div>
+          <a class="editorial-item__media" href="https://harshils.hashnode.dev/understanding-before-implementation-ai-era" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
+            <img src="https://cdn.hashnode.com/uploads/covers/64785749df568fcca4894b4c/7549b0da-4112-4821-ad06-5617278b570e.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async" />
+            <span class="editorial-media-pill">Read Essay ↗</span>
+          </a>
+        </article>
+
+        <!-- Editorial Feature 02 -->
+        <article class="editorial-item editorial-item--flip reveal" data-reveal>
+          <a class="editorial-item__media" href="https://harshils.hashnode.dev/series/culinary-architecture-agentic-ai" target="_blank" rel="noopener noreferrer" aria-label="Read The Culinary Architecture of Agentic AI on Hashnode" tabindex="-1">
+            <img src="https://cdn.hashnode.com/uploads/og-images/64785749df568fcca4894b4c/2276c9f8-7ba4-49fb-ac73-f8016666dc68.png" alt="Cover image for The Culinary Architecture of Agentic AI" width="1200" height="630" loading="lazy" decoding="async" />
+            <span class="editorial-media-pill">Explore Series ↗</span>
+          </a>
+          <div class="editorial-item__body">
+            <div class="editorial-item__top">
+              <span class="editorial-num">02</span>
+              <span class="badge badge--live">Ongoing Series</span>
+              <span class="series-card__source">Agentic Architecture · Hashnode</span>
+            </div>
+            <h3>
+              <a href="https://harshils.hashnode.dev/series/culinary-architecture-agentic-ai" target="_blank" rel="noopener noreferrer" class="editorial-title-link">
+                The Culinary Architecture of Agentic AI
+              </a>
+            </h3>
+            <p class="editorial-excerpt">A layered guide to how modern agentic systems are engineered—from foundation models and tool contracts to orchestration, RAG, memory, security, and observability. Uses a culinary kitchen metaphor to demystify what turns an LLM into a reliable system.</p>
+            <div class="editorial-takeaways">
+              <span>Tool contracts</span>
+              <span>RAG &amp; Memory</span>
+              <span>Security &amp; Observability</span>
+            </div>
+            <div class="editorial-actions">
+              <a href="https://harshils.hashnode.dev/series/culinary-architecture-agentic-ai" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+                <svg class="icon icon-sm"><use href="#i-rss"/></svg> Read the Series
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 04. EXPERIENCE SECTION ============ -->
+  <section class="experience" id="experience">
+    <div class="section-inner">
+      <div class="section-head-row reveal" data-reveal>
+        <div>
+          <p class="section-eyebrow">Work History</p>
+          <h2 class="section-title">Experience &amp; Production Impact</h2>
+          <p class="section-sub">Hands-on cloud cost auditing, SRE telemetry, zero-trust Azure infrastructure, and reusable DevSecOps guardrails across engineering teams.</p>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline__track" aria-hidden="true"><div class="timeline__fill" id="timelineFill"></div></div>
+
+        <!-- CoStrategix -->
+        <article class="timeline-item reveal" data-reveal>
+          <div class="timeline-item__node"></div>
+          <div class="timeline-card" data-spotlight>
+            <div class="timeline-card__top">
+              <div>
+                <div class="timeline-card__meta">
+                  <span class="timeline-card__date">Oct 2025 — Present</span>
+                  <span class="badge badge--live">current</span>
+                </div>
+                <h3 class="timeline-card__role">Associate Software Engineer – DevOps</h3>
+                <p class="timeline-card__org">CoStrategix</p>
+              </div>
+
+              <!-- Interactive Domain Filter for CoStrategix -->
+              <div class="exp-filter" role="tablist" aria-label="Filter CoStrategix impact areas">
+                <button type="button" class="exp-filter__btn is-active" role="tab" aria-selected="true" data-exp-filter="all">All</button>
+                <button type="button" class="exp-filter__btn" role="tab" aria-selected="false" data-exp-filter="cost">Cloud &amp; AI</button>
+                <button type="button" class="exp-filter__btn" role="tab" aria-selected="false" data-exp-filter="sre">SRE</button>
+                <button type="button" class="exp-filter__btn" role="tab" aria-selected="false" data-exp-filter="devsecops">DevSecOps</button>
+              </div>
+            </div>
+
+            <div class="exp-impact-strip">
+              <div class="exp-stat">
+                <span class="exp-stat__val">$13,400+</span>
+                <span class="exp-stat__label">Annual Azure spend reclaimed</span>
+              </div>
+              <div class="exp-stat">
+                <span class="exp-stat__val">~40%</span>
+                <span class="exp-stat__label">Cost reduction on audited compute</span>
+              </div>
+              <div class="exp-stat">
+                <span class="exp-stat__val">Zero-Trust</span>
+                <span class="exp-stat__label">Private-endpoint 3-tier Azure infra</span>
+              </div>
+            </div>
+
+            <div class="timeline-block" data-exp-group="cost">
+              <h4><svg class="icon icon-sm"><use href="#i-zap"/></svg> Cloud Cost Optimization &amp; Telemetry Workflows</h4>
+              <ul>
+                <li>Audited live Azure compute workloads (App Services and Functions) and executed a targeted rightsizing initiative that reclaimed <strong>$13,400+ in annual cloud spend (~40% reduction on audited resources)</strong>.</li>
+                <li>Designed telemetry-driven utilization and exception-log validation workflows using <strong>KQL and Python</strong> to verify service stability prior to rightsizing changes, preventing unsafe downsizing on unstable workloads.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-block" data-exp-group="cost">
+              <h4><svg class="icon icon-sm"><use href="#i-bot"/></svg> Internal Agentic AI &amp; Cloud Automation</h4>
+              <ul>
+                <li>Designed and built internal <strong>agentic AI workflows (Python, LangGraph)</strong> to automate multi-source cloud telemetry analysis and operational decision support, separating LLM reasoning from deterministic Python calculations.</li>
+                <li>Optimized agent execution pipelines using statistical profiling, selective log retrieval, and caching patterns to significantly reduce LLM token overhead while maintaining decision reliability.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-block" data-exp-group="sre">
+              <h4><svg class="icon icon-sm"><use href="#i-activity"/></svg> SRE &amp; Operational Automation</h4>
+              <ul>
+                <li>Analyzed production telemetry and authored targeted <strong>KQL</strong> queries in Azure Monitor to isolate and eliminate recurring database deadlocks.</li>
+                <li>Developed a <strong>Python</strong> automation utility integrating the <strong>Azure CLI</strong> and <strong>Google Docs API</strong> to automate hourly incident logging, removing manual tracking overhead while preserving RCA audit integrity.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-block" data-exp-group="devsecops">
+              <h4><svg class="icon icon-sm"><use href="#i-shield"/></svg> Platform DevSecOps &amp; Zero-Trust Infrastructure</h4>
+              <ul>
+                <li>Architected and deployed a zero-trust 3-tier platform on <strong>Azure</strong>, isolating React frontend, backend App Services, and PostgreSQL Flexible Server across Virtual Networks with <strong>Private Endpoints</strong> to eliminate public internet exposure.</li>
+                <li>Implemented system-assigned <strong>Managed Identities</strong> and <strong>Azure Key Vault</strong> secret references for passwordless service authentication and zero plaintext credentials in source code.</li>
+                <li>Authored modular <strong>Azure Bicep</strong> templates and reusable <strong>Azure DevOps</strong> Task Groups adopted across .NET, Python, and Java teams to standardize security scanning guardrails (<strong>Semgrep, Trivy, SonarQube, Gitleaks, Checkov</strong>), paired with a custom Python parser converting raw multi-scanner output into interactive HTML vulnerability reports.</li>
+              </ul>
+            </div>
+
+            <div class="timeline-card__tags">
+              <span>Azure</span><span>Python</span><span>LangGraph</span><span>KQL</span><span>Azure Bicep</span><span>Azure DevOps</span><span>Private Endpoints</span><span>DevSecOps</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- HashedIn -->
+        <article class="timeline-item reveal" data-reveal>
+          <div class="timeline-item__node"></div>
+          <div class="timeline-card" data-spotlight>
+            <div class="timeline-card__meta">
+              <span class="timeline-card__date">Apr 2025 — May 2025</span>
+              <span class="badge badge--muted">internship</span>
+            </div>
+            <h3 class="timeline-card__role">DevOps Intern</h3>
+            <p class="timeline-card__org">HashedIn by Deloitte</p>
+            <div class="timeline-block">
+              <ul>
+                <li>Provisioned and managed cloud resources across <strong>AWS</strong> and <strong>Azure</strong>, maintaining consistent runtime environments using <strong>Docker, Podman, and Kubernetes</strong>.</li>
+                <li>Automated CI/CD delivery pipelines with <strong>Jenkins</strong> and <strong>GitHub Actions</strong>; authored reusable <strong>Terraform</strong> configurations for repeatable infrastructure-as-code deployments.</li>
+              </ul>
+            </div>
+            <div class="timeline-card__tags">
+              <span>AWS</span><span>Azure</span><span>Docker</span><span>Podman</span><span>Kubernetes</span><span>Terraform</span><span>Jenkins</span><span>GitHub Actions</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 05. TERRAKIT HERO SECTION ============ -->
+  <section class="terrakit" id="terrakit">
+    <div class="section-inner">
+      <div class="section-head-row reveal" data-reveal>
+        <div>
+          <p class="section-eyebrow">Open-Source Platform Tool // Day-0 Intelligent IaC</p>
+          <h2 class="section-title shift-title">
+            <span class="shift-title__from">Generating HCL is solved.</span>
+            <svg class="icon shift-title__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
+            <span class="sr-only">to</span>
+            <span class="shift-title__to">Choosing safe multi-cloud topologies isn't.</span>
+          </h2>
+          <p class="section-sub">
+            <strong>Terrakit</strong> is a constraint-driven multi-cloud IaC planner and portable AI Agent Skill.
+            Instead of letting LLMs hallucinate Terraform SKUs or hand-editing 40 variables per tier, teams declare
+            <em>cloud, security posture, budget cap, and availability</em>—and Terrakit deterministically plans a validated stack.
+          </p>
+        </div>
+        <div class="terrakit-head-cta">
+          <a href="https://github.com/Harshil-kumar-4/terrakit" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            <svg class="icon icon-sm"><use href="#i-github"/></svg> View on GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Pain vs Solution Contrast -->
+      <div class="contrast-grid reveal" data-reveal>
+        <div class="contrast-card contrast-card--pain">
+          <p class="contrast-card__label"><svg class="icon icon-xs"><use href="#i-alert"/></svg> The Day-0 Infrastructure Pain</p>
+          <ul>
+            <li>Copy-pasting prod Terraform into dev burns budget on idle NAT gateways and multi-AZ databases.</li>
+            <li>Hacking a quick dev stack leaks public endpoints and plaintext secrets into production.</li>
+            <li>Asking an AI coding agent to "deploy to AWS/Azure" invents inconsistent layouts with hallucinated SKUs.</li>
+          </ul>
+        </div>
+        <div class="contrast-card contrast-card--solve">
+          <p class="contrast-card__label"><svg class="icon icon-xs"><use href="#i-shield"/></svg> How Terrakit Solves It</p>
+          <ul>
+            <li><strong>Deterministic Constraint Engine (Python CLI):</strong> Evaluates a versioned cloud catalog against budget &amp; posture invariants—refusing to silently break security.</li>
+            <li><strong>DRY Multi-Cloud Blueprints:</strong> Composable Terraform/OpenTofu + Terragrunt stacks driven by emitted <code>terraform.tfvars.json</code>.</li>
+            <li><strong>Portable Agent Skill (<code>SKILL.md</code>):</strong> Coding agents gather intent and invoke <code>terrakit plan</code> instead of guessing HCL.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Interactive Terrakit Day-0 Planner Simulator -->
+      <div class="planner-sim reveal" data-reveal data-spotlight>
+        <div class="planner-sim__controls">
+          <p class="console-eyebrow"><svg class="icon icon-xs"><use href="#i-sliders"/></svg> Interactive `terrakit plan` Simulator</p>
+          <h3>Configure intent constraints</h3>
+          <p class="planner-sim__hint">Switch cloud, security posture, and monthly budget to see how Terrakit plans—or vetoes—a 3-tier topology.</p>
+
+          <div class="control-group">
+            <span class="control-label">Target Cloud</span>
+            <div class="seg-group" data-tk-group="cloud">
+              <button type="button" class="seg-btn is-active" data-tk-val="azure">Azure</button>
+              <button type="button" class="seg-btn" data-tk-val="aws">AWS</button>
+              <button type="button" class="seg-btn" data-tk-val="gcp">GCP</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Security Posture</span>
+            <div class="seg-group" data-tk-group="posture">
+              <button type="button" class="seg-btn is-active" data-tk-val="public_rapid">public_rapid</button>
+              <button type="button" class="seg-btn" data-tk-val="enterprise_hardened">enterprise_hardened</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">Monthly Budget Cap</span>
+            <div class="seg-group" data-tk-group="budget">
+              <button type="button" class="seg-btn is-active" data-tk-val="150">$150 / mo (dev_lean)</button>
+              <button type="button" class="seg-btn" data-tk-val="550">$550 / mo (prod_ha)</button>
+            </div>
+          </div>
+
+          <div class="tk-cli-preview">
+            <span class="tk-cli-preview__prompt">$</span>
+            <code id="tkCliCmd">terrakit plan --cloud azure --posture public_rapid --budget 150</code>
+          </div>
+        </div>
+
+        <div class="planner-sim__output" id="tkOutput" aria-live="polite">
+          <div class="tk-out-head">
+            <span class="verdict-pill verdict-pill--approve" id="tkStatusPill">PLAN FEASIBLE · VALIDATED</span>
+            <span class="tk-cost" id="tkEstCost">Est. $118 / mo</span>
+          </div>
+
+          <p class="tk-rationale" id="tkRationale">
+            Selected lean Azure topology within the $150/mo cap. Private endpoints omitted per <code>public_rapid</code> posture; Managed Identity and Key Vault secrets remain enforced by default.
+          </p>
+
+          <div class="tk-topology" id="tkTopology">
+            <div class="tk-tier">
+              <span class="tk-tier__name">Frontend</span>
+              <span class="tk-tier__svc" id="tkFrontend">Azure Static Web Apps (Free/Std)</span>
+            </div>
+            <div class="tk-tier">
+              <span class="tk-tier__name">Backend</span>
+              <span class="tk-tier__svc" id="tkBackend">App Service B1 (Linux)</span>
+            </div>
+            <div class="tk-tier">
+              <span class="tk-tier__name">Database</span>
+              <span class="tk-tier__svc" id="tkDatabase">PostgreSQL Flex Burstable B1ms</span>
+            </div>
+            <div class="tk-tier">
+              <span class="tk-tier__name">Guardrails</span>
+              <span class="tk-tier__svc" id="tkGuardrails">OIDC + Key Vault + HTTPS Only</span>
+            </div>
+          </div>
+
+          <pre class="tk-json"><code id="tkJsonOut">{
+  "cloud": "azure",
+  "posture": "public_rapid",
+  "availability": "dev_lean",
+  "private_endpoints": false,
+  "waf_enabled": false,
+  "estimated_monthly_usd": 118
+}</code></pre>
+        </div>
+      </div>
+
+      <!-- 3-Layer Architecture Strip -->
+      <div class="tk-layers reveal" data-reveal>
+        <div class="tk-layer">
+          <span class="tk-layer__tag">Layer 01</span>
+          <h4>Python Constraint Engine</h4>
+          <p>Catalog-driven solver with hard budget &amp; security posture gates—zero LLM pricing guesses.</p>
+        </div>
+        <div class="tk-layer">
+          <span class="tk-layer__tag">Layer 02</span>
+          <h4>Composable OpenTofu / Terraform</h4>
+          <p>DRY multi-cloud modules with Terragrunt stacks; re-plan intent instead of rewriting HCL.</p>
+        </div>
+        <div class="tk-layer">
+          <span class="tk-layer__tag">Layer 03</span>
+          <h4>Portable Agent Skill (SKILL.md)</h4>
+          <p>Drop-in skill for Claude Code, Cursor &amp; Antigravity to safely plan &amp; validate cloud stacks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 06. HACKATHONS & EVENTS ============ -->
+  <section class="hackathons" id="hackathons">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal" data-reveal>High-Pressure Builds</p>
+      <h2 class="section-title reveal" data-reveal>Hackathons &amp; Customer-First Engineering</h2>
+      <p class="section-sub reveal" data-reveal>Building under tight clocks while thinking like a forward-deployed engineer—solving not just the written prompt, but what the end customer actually needs in production.</p>
+
+      <div class="hack-stack">
+        <!-- Azentio AI Hackathon 2026 -->
+        <article class="hack-row reveal" data-reveal>
+          <div class="hack-row__main">
+            <div class="hack-card__head">
+              <div class="hack-card__badges">
+                <span class="badge badge--live">Azentio AI Hackathon 2026</span>
+                <span class="badge badge--accent">Forward-Deployed Thinking</span>
+              </div>
+              <span class="hack-card__icon"><svg class="icon"><use href="#i-compass"/></svg></span>
+            </div>
+            <h3>AI Reporting &amp; Configuration Studio</h3>
+            <p class="hack-card__desc">
+              Built a unified enterprise reporting studio ingesting heterogeneous CSV, Excel, JSON, and PDF feeds across
+              <strong>Lending, ERP, and AML</strong> systems—combining AI-assisted schema mapping with human review,
+              data-quality quarantine (no silent drops), live KPI dashboards, regulatory templates, and natural-language BI.
+            </p>
+            <div class="tag-row">
+              <span>Enterprise AI</span><span>Schema Mapping</span><span>Data Quarantine</span><span>Islamic Finance Domain</span><span>Lending · ERP · AML</span>
+            </div>
+            <div class="hack-card__links">
+              <a href="https://github.com/AzentioHackathon-2026/AI-Reporting-Configuration-Studio-boomers" target="_blank" rel="noopener noreferrer" class="btn btn--small">
+                <svg class="icon icon-xs"><use href="#i-github"/></svg> GitHub Repository
+              </a>
+            </div>
+          </div>
+          <div class="hack-highlight">
+            <span class="hack-highlight__label">Beyond the Spec · Domain Insight</span>
+            <p>
+              Azentio serves Islamic banking institutions, yet the challenge statement only listed generic banking capabilities.
+              I researched Sharia-compliant finance policies and engineered <strong>Islamic Finance Awareness</strong> directly into the reporting and compliance model—aligning the platform with the customer's real operating domain without being asked.
+            </p>
+          </div>
+        </article>
+
+        <!-- Lyzr AI Hackathon -->
+        <article class="hack-row reveal" data-reveal>
+          <div class="hack-row__main">
+            <div class="hack-card__head">
+              <div class="hack-card__badges">
+                <span class="badge badge--accent">Lyzr AI Hackathon</span>
+                <span class="badge badge--live">Top 50 Finalist</span>
+              </div>
+              <span class="hack-card__icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
+            </div>
+            <h3>InfraTwin AI — Agentic Cloud OS Prototype</h3>
+            <p class="hack-card__desc">
+              Engineered an AI-driven infrastructure design and simulation environment using <strong>LangGraph</strong> and
+              <strong>React Flow</strong>, converting natural-language architecture prompts into interactive visual cloud
+              topologies and structured JSON blueprints.
+            </p>
+            <div class="tag-row">
+              <span>LangGraph</span><span>React Flow</span><span>JSON Blueprints</span><span>Drift Detection</span><span>Self-Healing</span>
+            </div>
+            <div class="hack-card__links">
+              <a href="https://twin-forge-fresh-link-952m.architect.space/" target="_blank" rel="noopener noreferrer" class="btn btn--small">
+                <svg class="icon icon-xs"><use href="#i-external"/></svg> Live Demo
+              </a>
+            </div>
+          </div>
+          <div class="hack-highlight">
+            <span class="hack-highlight__label">Reliability Mechanics</span>
+            <p>
+              Implemented continuous state drift-detection logic and automated self-healing workflow simulations to demonstrate
+              automated recovery during mock cloud resource outages.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 07. SKILLS SECTION (INTERACTIVE ARCHITECTURE STACK) ============ -->
+  <section class="skills" id="skills">
+    <div class="section-inner">
+      <div class="section-head-row reveal" data-reveal>
+        <div>
+          <p class="section-eyebrow">Toolchain // Interactive Stack</p>
+          <h2 class="section-title">Technical Skills</h2>
+          <p class="section-sub">Filter by architectural layer or hover any tool to inspect where I apply it in real cloud, SRE, and AI systems.</p>
+        </div>
+        <div class="skill-filter" role="tablist" aria-label="Filter skill layers">
+          <button type="button" class="skill-filter__btn is-active" role="tab" aria-selected="true" data-skill-filter="all">All Layers</button>
+          <button type="button" class="skill-filter__btn" role="tab" aria-selected="false" data-skill-filter="infra">Cloud &amp; IaC</button>
+          <button type="button" class="skill-filter__btn" role="tab" aria-selected="false" data-skill-filter="sec">DevSecOps</button>
+          <button type="button" class="skill-filter__btn" role="tab" aria-selected="false" data-skill-filter="ai">AI &amp; SRE</button>
+          <button type="button" class="skill-filter__btn" role="tab" aria-selected="false" data-skill-filter="auto">Automation</button>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Inspector Bar -->
+      <div class="skill-inspector reveal" data-reveal aria-live="polite">
+        <span class="skill-inspector__tag" id="skillInspTag">STACK INSPECTOR</span>
+        <p class="skill-inspector__text" id="skillInspText">Hover or click any skill badge below to see how it connects to production infrastructure, FinOps, Terrakit, or DevSecOps.</p>
+      </div>
+
+      <div class="skills-stack reveal" data-reveal>
+        <!-- Layer 01 -->
+        <article class="skill-layer" data-skill-group="infra" data-spotlight>
+          <div class="skill-layer__rail">
+            <span class="skill-layer__code">L01</span>
+            <span class="skill-layer__icon"><svg class="icon icon-sm"><use href="#i-cloud"/></svg></span>
+          </div>
+          <div class="skill-layer__body">
+            <div class="skill-layer__head">
+              <h3>Cloud &amp; Infrastructure as Code</h3>
+              <span>Multi-cloud provisioning, private networking &amp; DRY stacks</span>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="pill" data-usage="Zero-trust 3-tier VNets, App Services, Functions, Key Vault &amp; $13.4k+ rightsizing.">Azure</button>
+              <button type="button" class="pill" data-usage="Multi-cloud Terrakit blueprints, AWS Academy Architecting &amp; HashedIn provisioning.">AWS</button>
+              <button type="button" class="pill" data-usage="Terrakit hosting profile catalog, Cloud Run &amp; Cloud SQL multi-cloud topology planning.">GCP</button>
+              <button type="button" class="pill" data-usage="Modular multi-cloud stacks in Terrakit and reusable IaC templates at HashedIn.">Terraform</button>
+              <button type="button" class="pill" data-usage="Open-source IaC engine paired with Terrakit constraint-driven planning.">OpenTofu</button>
+              <button type="button" class="pill" data-usage="DRY multi-environment stack wrappers separating public_rapid &amp; enterprise_hardened.">Terragrunt</button>
+              <button type="button" class="pill" data-usage="Modular Azure infrastructure provisioning for zero-trust 3-tier platforms at CoStrategix.">Bicep</button>
+              <button type="button" class="pill" data-usage="Configuration management and repeatable Linux host automation.">Ansible</button>
+              <button type="button" class="pill" data-usage="Container orchestration &amp; workload consistency across cloud environments.">Kubernetes</button>
+              <button type="button" class="pill" data-usage="Multi-tier containerization, FinOps services &amp; reproducible CI/CD packaging.">Docker</button>
+              <button type="button" class="pill" data-usage="Rootless container builds and runtime parity during HashedIn internship.">Podman</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 02 -->
+        <article class="skill-layer" data-skill-group="sec" data-spotlight>
+          <div class="skill-layer__rail">
+            <span class="skill-layer__code">L02</span>
+            <span class="skill-layer__icon"><svg class="icon icon-sm"><use href="#i-shield"/></svg></span>
+          </div>
+          <div class="skill-layer__body">
+            <div class="skill-layer__head">
+              <h3>DevSecOps &amp; Cloud Security</h3>
+              <span>Zero-trust networking, shift-left scanners &amp; secretless auth</span>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="pill" data-usage="SAST security gate standardized inside reusable Azure DevOps Task Groups.">Semgrep</button>
+              <button type="button" class="pill" data-usage="Container &amp; filesystem vulnerability scanning integrated into CI/CD pipelines.">Trivy</button>
+              <button type="button" class="pill" data-usage="Code quality and security hotspot enforcement across .NET, Python &amp; Java teams.">SonarQube</button>
+              <button type="button" class="pill" data-usage="Dynamic application security testing (DAST) for web endpoints.">OWASP ZAP</button>
+              <button type="button" class="pill" data-usage="IaC static policy compliance checks on Terraform, OpenTofu &amp; Bicep templates.">Checkov</button>
+              <button type="button" class="pill" data-usage="Automated secret-leak prevention across Git commits and CI pipelines.">Gitleaks</button>
+              <button type="button" class="pill" data-usage="Isolated Azure App Services &amp; PostgreSQL Flexible Servers with zero public internet exposure.">Private Endpoints</button>
+              <button type="button" class="pill" data-usage="Passwordless service-to-service Azure authentication with zero plaintext secrets.">Managed Identity</button>
+              <button type="button" class="pill" data-usage="Centralized runtime secret references injected cleanly into cloud compute.">Azure Key Vault</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 03 -->
+        <article class="skill-layer" data-skill-group="ai" data-spotlight>
+          <div class="skill-layer__rail">
+            <span class="skill-layer__code">L03</span>
+            <span class="skill-layer__icon"><svg class="icon icon-sm"><use href="#i-bot"/></svg></span>
+          </div>
+          <div class="skill-layer__body">
+            <div class="skill-layer__head">
+              <h3>AI Systems, SRE &amp; Observability</h3>
+              <span>Bounded agents, deterministic guardrails &amp; production RCA</span>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="pill" data-usage="Multi-agent state graphs powering internal workflows, FinOps Control Plane &amp; InfraTwin AI.">LangGraph</button>
+              <button type="button" class="pill" data-usage="Portable SKILL.md interfaces teaching coding agents to call deterministic CLI tools like Terrakit.">Agent Skills</button>
+              <button type="button" class="pill" data-usage="AI observability, trace evaluation &amp; token efficiency tracking for agentic systems.">Langfuse</button>
+              <button type="button" class="pill" data-usage="Live compute telemetry, metric profiling &amp; production health diagnostics.">Azure Monitor</button>
+              <button type="button" class="pill" data-usage="Database deadlock RCA and crash-loop exception-log guardrails before rightsizing.">KQL</button>
+              <button type="button" class="pill" data-usage="Time-series metrics scraping and SLO alerting for cloud services.">Prometheus</button>
+              <button type="button" class="pill" data-usage="Operational visibility dashboards for latency, saturation &amp; error budgets.">Grafana</button>
+              <button type="button" class="pill" data-usage="Automated hourly incident logging and structured root-cause analysis workflows.">Incident Response &amp; RCA</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Layer 04 -->
+        <article class="skill-layer" data-skill-group="auto" data-spotlight>
+          <div class="skill-layer__rail">
+            <span class="skill-layer__code">L04</span>
+            <span class="skill-layer__icon"><svg class="icon icon-sm"><use href="#i-terminal"/></svg></span>
+          </div>
+          <div class="skill-layer__body">
+            <div class="skill-layer__head">
+              <h3>Automation, Data &amp; CI/CD</h3>
+              <span>Deterministic engines, platform scripting &amp; delivery pipelines</span>
+            </div>
+            <div class="pill-row">
+              <button type="button" class="pill" data-usage="Core language for FinOps Decimal engines, Terrakit CLI solver, scanner parsers &amp; incident bots.">Python</button>
+              <button type="button" class="pill" data-usage="Deployment wrappers, CI automation scripts &amp; Linux operational tooling.">Bash / Shell</button>
+              <button type="button" class="pill" data-usage="Multi-tenant FORCE ROW LEVEL SECURITY, FOCUS 1.4 billing schemas &amp; production DB tuning.">PostgreSQL</button>
+              <button type="button" class="pill" data-usage="Reusable Task Groups, Bicep release pipelines &amp; automated security gates.">Azure DevOps</button>
+              <button type="button" class="pill" data-usage="Declarative CI/CD pipelines with container builds and vulnerability scanning.">Jenkins</button>
+              <button type="button" class="pill" data-usage="Automated test suites, linting, IaC validation &amp; static site delivery.">GitHub Actions</button>
+              <button type="button" class="pill" data-usage="GitOps pull-request workflows, versioned modules &amp; release tagging.">Git / GitHub</button>
+              <button type="button" class="pill" data-usage="Daily server administration, container runtimes &amp; shell automation.">Linux (Ubuntu)</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 08. CERTIFICATIONS ============ -->
+  <section class="certifications" id="certifications">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal" data-reveal>Verified Credentials</p>
+      <h2 class="section-title reveal" data-reveal>Certifications</h2>
+
+      <div class="cert-grid">
+        <a href="https://www.credly.com/badges/4429060c-81f4-43d0-96bf-41c98db24343" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
+          <span class="cert-card__badge"><svg class="icon"><use href="#i-award"/></svg></span>
+          <div>
+            <h3>AWS Cloud Architecting</h3>
+            <p>AWS Academy Graduate</p>
+          </div>
+          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
+        </a>
+
+        <a href="https://www.credly.com/badges/9c86501b-9aec-48b9-a614-466bda512033" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
+          <span class="cert-card__badge"><svg class="icon"><use href="#i-award"/></svg></span>
+          <div>
+            <h3>AWS Cloud Foundations</h3>
+            <p>AWS Academy Graduate</p>
+          </div>
+          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
+        </a>
+
+        <a href="https://coursera.org/verify/J889OZOORASR" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
+          <span class="cert-card__badge"><svg class="icon"><use href="#i-shield"/></svg></span>
+          <div>
+            <h3>Jenkins for Beginners</h3>
+            <p>Coursera / KodeKloud</p>
+          </div>
+          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
+        </a>
+
+        <a href="https://coursera.org/verify/LDU6PJBEDWUK" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
+          <span class="cert-card__badge"><svg class="icon"><use href="#i-boxes"/></svg></span>
+          <div>
+            <h3>Docker Fundamentals</h3>
+            <p>Coursera / LearnKarts</p>
+          </div>
+          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 09. PROJECTS (3 FOUNDATIONAL DEVOPS BUILDS) ============ -->
+  <section class="projects" id="projects">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal" data-reveal>DevOps Fundamentals</p>
+      <h2 class="section-title reveal" data-reveal>Foundational Builds</h2>
+      <p class="section-sub reveal" data-reveal>Clean, hands-on cloud delivery, containerization, and CI/CD implementations that built my core operational muscle.</p>
+
+      <div class="projects-grid">
+        <article class="project-card reveal" data-reveal data-tilt data-spotlight>
+          <div class="project-card__top">
+            <span class="project-card__num">01</span>
+            <svg class="icon project-card__icon"><use href="#i-layers"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3>End-to-End 3-Tier Azure Deployment</h3>
+            <p>Architected and deployed a full-stack 3-tier application on Azure with an automated Azure DevOps CI/CD pipeline managing build, release, and cloud hosting from every commit.</p>
+            <div class="tag-row"><span>Azure</span><span>Azure DevOps</span><span>CI/CD</span><span>3-Tier</span></div>
+          </div>
+          <div class="project-card__links">
+            <a href="https://github.com/Harshil-kumar-4/3-Tier-Application-Azure" target="_blank" rel="noopener noreferrer" class="btn btn--small">
+              <svg class="icon icon-xs"><use href="#i-github"/></svg> Repository
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-reveal data-tilt data-spotlight>
+          <div class="project-card__top">
+            <span class="project-card__num">02</span>
+            <svg class="icon project-card__icon"><use href="#i-boxes"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3>Containerized Two-Tier Flask &amp; MySQL Stack</h3>
+            <p>Packaged a stateful Flask and MySQL application into reproducible Docker containers with isolated networking and persistent volumes for dev-to-deployment parity.</p>
+            <div class="tag-row"><span>Flask</span><span>MySQL</span><span>Docker</span><span>Multi-Tier</span></div>
+          </div>
+          <div class="project-card__links">
+            <a href="https://github.com/Harshil-kumar-4/twotier-app" target="_blank" rel="noopener noreferrer" class="btn btn--small">
+              <svg class="icon icon-xs"><use href="#i-github"/></svg> App Repo
+            </a>
+          </div>
+        </article>
+
+        <article class="project-card reveal" data-reveal data-tilt data-spotlight>
+          <div class="project-card__top">
+            <span class="project-card__num">03</span>
+            <svg class="icon project-card__icon"><use href="#i-git-branch"/></svg>
+          </div>
+          <div class="project-card__body">
+            <h3>Automated Jenkins DevSecOps Pipeline</h3>
+            <p>Engineered a declarative Jenkins CI/CD pipeline with automated build stages, container packaging, and integrated vulnerability scanning gates prior to deployment.</p>
+            <div class="tag-row"><span>Jenkins</span><span>Declarative CI/CD</span><span>Security Gates</span><span>Docker</span></div>
+          </div>
+          <div class="project-card__links">
+            <a href="https://github.com/Harshil-kumar-4/jenkins-project" target="_blank" rel="noopener noreferrer" class="btn btn--small">
+              <svg class="icon icon-xs"><use href="#i-github"/></svg> Pipeline Repo
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. EDUCATION ============ -->
+  <section class="education" id="education">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal" data-reveal>Academic Foundation</p>
+      <h2 class="section-title reveal" data-reveal>Education</h2>
+
+      <article class="edu-card reveal" data-reveal data-spotlight>
+        <div class="edu-card__icon"><svg class="icon"><use href="#i-grad"/></svg></div>
+        <div class="edu-card__body">
+          <div class="edu-card__meta">
+            <span class="timeline-card__date">2021 — 2025</span>
+            <span class="badge badge--muted">B.Tech</span>
+          </div>
+          <h3>Bachelor of Technology in Computer Science and Engineering</h3>
+          <p class="edu-card__school">GITAM University, Bangalore</p>
+          <div class="edu-card__gpa">
+            <span> GPA: 7.4/10</span>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ 11. CONTACT SECTION ============ -->
+  <section class="contact" id="contact">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal" data-reveal>Get in Touch</p>
+      <h2 class="section-title reveal" data-reveal>Let's build something reliable.</h2>
+      <p class="section-sub reveal" data-reveal>Open to high-impact DevOps, Platform Engineering, SRE, and Cloud-AI roles—or reach out directly if you'd like a live walkthrough of the FinOps Control Plane.</p>
+
+      <div class="contact-layout reveal" data-reveal>
+        <div class="contact-card" data-spotlight>
+          <div class="contact-row">
+            <a href="mailto:harshilkumarpindikuru@gmail.com" class="contact-row__main">
+              <span class="contact-row__icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+              <span class="contact-row__text">harshilkumarpindikuru@gmail.com</span>
+            </a>
+            <button type="button" class="copy-btn" id="copyEmailBtn" data-email="harshilkumarpindikuru@gmail.com" aria-label="Copy email address">
+              <svg class="icon icon-xs"><use href="#i-copy"/></svg>
+              <span class="copy-btn__label">Copy</span>
+            </button>
+          </div>
+          <a href="tel:+918125337069" class="contact-row">
+            <span class="contact-row__icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+            <span class="contact-row__text">+91 8125337069</span>
+          </a>
+          <a href="https://www.linkedin.com/in/harshil-kumar-pindikuru-267b12250/" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row__icon"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+            <span class="contact-row__text">linkedin.com/in/harshil-kumar-pindikuru-267b12250</span>
+            <svg class="icon icon-sm contact-row__ext"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a href="https://github.com/Harshil-kumar-4" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row__icon"><svg class="icon"><use href="#i-github"/></svg></span>
+            <span class="contact-row__text">github.com/Harshil-kumar-4</span>
+            <svg class="icon icon-sm contact-row__ext"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a href="https://harshils.hashnode.dev/" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row__icon"><svg class="icon"><use href="#i-rss"/></svg></span>
+            <span class="contact-row__text">harshils.hashnode.dev</span>
+            <svg class="icon icon-sm contact-row__ext"><use href="#i-arrow-up-right"/></svg>
+          </a>
+          <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-row">
+            <span class="contact-row__icon"><svg class="icon"><use href="#i-download"/></svg></span>
+            <span class="contact-row__text">Download Resume (PDF)</span>
+            <svg class="icon icon-sm contact-row__ext"><use href="#i-download"/></svg>
+          </a>
+        </div>
+
+        <aside class="walkthrough-card" id="walkthroughCard" data-spotlight>
+          <span class="badge badge--live">Live Demo Available</span>
+          <h3>Want a walkthrough of the FinOps Control Plane?</h3>
+          <p>Because the FinOps Control Plane is an independent private build, I walk through the live UI, deterministic Decimal pricing engine, fail-closed SRE safety gate, and FOCUS 1.4 reconciliation directly on a call.</p>
+          <a href="mailto:harshilkumarpindikuru@gmail.com?subject=FinOps%20Control%20Plane%20%E2%80%94%20Live%20Walkthrough%20Request&body=Hi%20Harshil%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20schedule%20a%20walkthrough%20of%20your%20FinOps%20Control%20Plane." class="btn btn--primary btn--walkthrough" id="walkthroughMailBtn" data-email="harshilkumarpindikuru@gmail.com">
+            <svg class="icon icon-sm" id="walkthroughBtnIcon"><use href="#i-mail"/></svg>
+            <span class="walkthrough-btn__label">Request Walkthrough via Email</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-socials">
+      <a href="https://github.com/Harshil-kumar-4/portfolio" target="_blank" rel="noopener noreferrer" aria-label="Portfolio source on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+      <a href="https://www.linkedin.com/in/harshil-kumar-pindikuru-267b12250/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+      <a href="mailto:harshilkumarpindikuru@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+      <a href="https://harshils.hashnode.dev/" target="_blank" rel="noopener noreferrer" aria-label="Blog"><svg class="icon"><use href="#i-rss"/></svg></a>
+    </div>
+    <p class="footer-copy">Pindikuru Harshil Kumar · DevOps & Cloud-AI Engineering · <span id="footerYear">2026</span></p>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
