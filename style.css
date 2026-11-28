@@ -1,7 +1,7 @@
 /* ==========================================================================
-   HARSHIL KUMAR — PORTFOLIO V3 STYLESHEET
+   HARSHIL KUMAR - PORTFOLIO V3 STYLESHEET
    Deep Slate (#0F172A) · Slate (#1E293B) · Electric Cyan (#38BDF8) · Emerald (#22C55E)
-   Pure CSS — zero CDN dependency, static GitHub Pages ready
+   Pure CSS - zero CDN dependency, static GitHub Pages ready
    ========================================================================== */
 
 :root, html.dark {
@@ -273,7 +273,7 @@ html:not(.dark) .icon-moon { display: block; }
 .nav-toggle { display: none; }
 
 /* ==========================================================================
-   01. PROFILE HERO — ORBITAL PORTRAIT + MINDSET CONSOLE
+   01. PROFILE HERO - ORBITAL PORTRAIT + MINDSET CONSOLE
    ========================================================================== */
 .hero { padding-top: calc(var(--nav-height) + 1.5rem); }
 .hero .section-inner { padding-top: 2rem; padding-bottom: 3.5rem; }
@@ -494,7 +494,7 @@ html:not(.dark) .icon-moon { display: block; }
 .mindset-proof p { font-size: 0.9rem; color: var(--text-primary); line-height: 1.6; max-width: 54ch; }
 
 /* ==========================================================================
-   02. FINOPS HERO SECTION — INTERACTIVE SAFETY GATE SIMULATOR
+   02. FINOPS HERO SECTION - INTERACTIVE SAFETY GATE SIMULATOR
    ========================================================================== */
 .finops-pill-badge { display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem; }
 .finops-pill-badge__note { font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-tertiary); }
@@ -595,7 +595,7 @@ html:not(.dark) .icon-moon { display: block; }
 }
 
 /* ==========================================================================
-   03. BLOG HERO SECTION — IMMERSIVE EDITORIAL PUBLICATION LAYOUT
+   03. BLOG HERO SECTION - IMMERSIVE EDITORIAL PUBLICATION LAYOUT
    ========================================================================== */
 .editorial-list { display: flex; flex-direction: column; }
 .editorial-item {
@@ -708,7 +708,7 @@ html:not(.dark) .icon-moon { display: block; }
 .timeline-card__tags span { font-family: var(--font-mono); font-size: 0.72rem; color: var(--text-tertiary); border: 1px solid var(--border); border-radius: 999px; padding: 0.24rem 0.65rem; }
 
 /* ==========================================================================
-   05. TERRAKIT HERO SECTION — INTERACTIVE DAY-0 PLANNER
+   05. TERRAKIT HERO SECTION - INTERACTIVE DAY-0 PLANNER
    ========================================================================== */
 .contrast-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.15rem; margin-bottom: 1.5rem; }
 .contrast-card {
@@ -789,7 +789,7 @@ html:not(.dark) .icon-moon { display: block; }
 .tk-layer p { font-size: 0.85rem; color: var(--text-secondary); }
 
 /* ==========================================================================
-   06. HACKATHONS — SPACIOUS VERTICAL EDITORIAL STACK
+   06. HACKATHONS - SPACIOUS VERTICAL EDITORIAL STACK
    ========================================================================== */
 .hack-stack { display: flex; flex-direction: column; margin-top: 2rem; }
 .hack-row {
@@ -815,8 +815,9 @@ html:not(.dark) .icon-moon { display: block; }
 .hack-card__links { padding-top: 0.35rem; display: flex; gap: 0.6rem; }
 
 /* ==========================================================================
-   07. SKILLS — OPEN DE-BOXED ARCHITECTURE STACK & TELEMETRY INSPECTOR
+   07. SKILLS - OPEN DE-BOXED ARCHITECTURE STACK & TELEMETRY INSPECTOR
    ========================================================================== */
+.skills__head-wrap { padding-bottom: 0; }
 .skill-filter { display: flex; flex-wrap: wrap; gap: 0.45rem; }
 .skill-filter__btn {
   font-family: var(--font-mono); font-size: 0.74rem; color: var(--text-secondary);
@@ -843,15 +844,21 @@ html:not(.dark) .icon-moon { display: block; }
 }
 .skill-inspector__text { font-size: 0.88rem; color: var(--text-primary); flex: 1; min-width: 240px; }
 
-.skills-stack { display: flex; flex-direction: column; }
+.skills-stack { display: flex; flex-direction: column; width: 100%; padding-bottom: 5.5rem; }
 .skill-layer {
-  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem;
-  padding: 1.75rem 0; border-top: 1px solid var(--border);
+  width: 100%;
+  border-top: 1px solid var(--border);
   background: transparent;
+  overflow: hidden;
   transition: border-color var(--dur-fast);
 }
 .skill-layer:last-child { border-bottom: 1px solid var(--border); }
 .skill-layer.is-hidden { display: none; }
+.skill-layer__inner {
+  position: relative; z-index: 1;
+  max-width: var(--max-width); margin: 0 auto; padding: 1.75rem 1.5rem;
+  display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 1rem;
+}
 
 .skill-layer__rail {
   display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem;
@@ -1026,8 +1033,10 @@ html:not(.dark) .icon-moon { display: block; }
 
 @media (max-width: 640px) {
   .section-inner { padding: 4.25rem 1.2rem; }
-  .skill-layer { grid-template-columns: 1fr; }
-  .skill-layer__rail { flex-direction: row; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--border); padding: 0.7rem 1.25rem; }
+  .skills__head-wrap { padding-bottom: 0; }
+  .skills-stack { padding-bottom: 4.25rem; }
+  .skill-layer__inner { grid-template-columns: 1fr; padding: 1.5rem 1.2rem; }
+  .skill-layer__rail { flex-direction: row; align-items: center; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--border); padding: 0 0 0.75rem 0; }
   .pipeline-strip, .contract-grid, .tk-layers, .tk-topology, .projects-grid, .cert-grid, .exp-impact-strip { grid-template-columns: 1fr; }
   .edu-card { flex-direction: column; align-items: flex-start; }
   .orbit-bubble { padding: 0.45rem 0.68rem; }

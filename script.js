@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HARSHIL KUMAR — PORTFOLIO V3 SCRIPT
+   HARSHIL KUMAR - PORTFOLIO V3 SCRIPT
    Pure Vanilla JS (GitHub Pages Static Ready)
    Theme · Scroll Progress · Active Nav · Typing · Scroll Reveal ·
    Mindset Loop · FinOps Safety Simulator · Experience Filter ·
@@ -216,7 +216,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     INTERACTIVE MINDSET CONSOLE — ROTATING 4-SLICE SVG DONUT WHEEL
+     INTERACTIVE MINDSET CONSOLE - ROTATING 4-SLICE SVG DONUT WHEEL
      ------------------------------------------------------------------------ */
   function initMindsetConsole() {
     const rotor = document.getElementById("donutRotor");
@@ -268,7 +268,7 @@
         badge: "Phase 03 · Determinism",
         context: "Applied in: FinOps Control Plane & Terrakit",
         headline: "Separate AI reasoning from deterministic math and policy",
-        desc: "LLMs are great at interpreting intent and reading logs—and terrible at financial arithmetic or enforcing security invariants. I put deterministic code and hard policy gates in charge of decisions.",
+        desc: "LLMs are great at interpreting intent and reading logs, but terrible at financial arithmetic or enforcing security invariants. I put deterministic code and hard policy gates in charge of decisions.",
         example: "In FinOps, fixed-point Decimal engines handle every dollar and an independent SRE gate holds veto power. In Terrakit, a Python solver enforces budget and posture rules."
       },
       {
@@ -279,7 +279,7 @@
         context: "Applied in: Production Guardrails",
         headline: "Question failure cases until the system fails closed",
         desc: "What happens when telemetry times out, a rollback is needed, or a budget cannot support enterprise hardening? A trustworthy system blocks safely instead of silently guessing.",
-        example: "If an Azure Monitor check returns 403 or times out, the FinOps gate outputs Inconclusive—never a silent pass. Terrakit vetoes infeasible security/budget combinations."
+        example: "If an Azure Monitor check returns 403 or times out, the FinOps gate outputs Inconclusive, never a silent pass. Terrakit vetoes infeasible security/budget combinations."
       }
     ];
 
@@ -403,7 +403,7 @@
         classes: ["is-veto", "is-halted", "is-halted"],
         pillText: "VETOED · SRE SAFETY BLOCK",
         pillClass: "verdict-pill verdict-pill--veto",
-        verdict: "Static cost tools saw 6% CPU and flagged a $480/mo saving. The independent SRE Safety Gate ran JIT exception-log triage, caught active OOM crash loops, and hard-vetoed the recommendation—preventing a production outage."
+        verdict: "Static cost tools saw 6% CPU and flagged a $480/mo saving. The independent SRE Safety Gate ran JIT exception-log triage, caught active OOM crash loops, and hard-vetoed the recommendation to prevent a production outage."
       },
       blind: {
         steps: ["P95 CPU 12% · RAM N/A", "NUMERIC(24,9) · -$190/mo", "403 / Timeout on Logs", "Halted (Fail-Closed)", "Outcome: Inconclusive"],
@@ -492,13 +492,13 @@
           550: { feasible: true, cost: 285, fe: "Azure Static Web Apps (Std)", be: "App Service P1v3 (2 inst)", db: "PostgreSQL Flex D2s_v3", gr: "OIDC + Key Vault + Autoscale", note: "Balanced public Azure stack with zone-ready compute and managed Postgres headroom, staying well under the $550/mo ceiling." }
         },
         enterprise_hardened: {
-          150: { feasible: false, minCost: 390, fe: "Private Storage + Front Door", be: "App Service P1v3 (VNet)", db: "PostgreSQL Flex Private DNS", gr: "Private Endpoints + WAF + KMS", note: "CONSTRAINT VETO: enterprise_hardened on Azure requires VNet integration, Private Endpoints, and WAF (minimum ~$390/mo). Terrakit refuses to silently drop security controls—raise budget or switch to public_rapid." },
+          150: { feasible: false, minCost: 390, fe: "Private Storage + Front Door", be: "App Service P1v3 (VNet)", db: "PostgreSQL Flex Private DNS", gr: "Private Endpoints + WAF + KMS", note: "CONSTRAINT VETO: enterprise_hardened on Azure requires VNet integration, Private Endpoints, and WAF (minimum ~$390/mo). Terrakit refuses to silently drop security controls; raise budget or switch to public_rapid." },
           550: { feasible: true, cost: 465, fe: "Azure Front Door + WAF", be: "App Service P1v3 (VNet Int)", db: "PostgreSQL Flex + Private EP", gr: "Zero-Trust VNet + Managed ID + WAF", note: "Hardened zero-trust Azure topology validated within the $550/mo budget. All data paths isolated behind Private Endpoints with zero plaintext credentials." }
         }
       },
       aws: {
         public_rapid: {
-          150: { feasible: true, cost: 112, fe: "CloudFront + S3 Origin", be: "AWS App Runner (1 vCPU)", db: "RDS Postgres db.t4g.micro", gr: "IAM OIDC + Secrets Manager", note: "Lean AWS rapid stack under $150/mo using serverless App Runner and burstable RDS—zero idle NAT Gateway burn." },
+          150: { feasible: true, cost: 112, fe: "CloudFront + S3 Origin", be: "AWS App Runner (1 vCPU)", db: "RDS Postgres db.t4g.micro", gr: "IAM OIDC + Secrets Manager", note: "Lean AWS rapid stack under $150/mo using serverless App Runner and burstable RDS, with zero idle NAT Gateway burn." },
           550: { feasible: true, cost: 298, fe: "CloudFront + S3 Origin", be: "ECS Fargate (2 tasks)", db: "RDS Postgres db.t4g.medium", gr: "IAM OIDC + ALB + Secrets Mgr", note: "Production-ready public AWS stack with ECS Fargate task redundancy and managed RDS within the $550/mo cap." }
         },
         enterprise_hardened: {
@@ -746,7 +746,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     WALKTHROUGH EMAIL BUTTON — COPIES EMAIL + TRIGGERS MAIL CLIENT
+     WALKTHROUGH EMAIL BUTTON - COPIES EMAIL + TRIGGERS MAIL CLIENT
      ------------------------------------------------------------------------ */
   function initWalkthroughMailButton() {
     const btn = document.getElementById("walkthroughMailBtn");
