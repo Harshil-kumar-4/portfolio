@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Harshil Kumar // DevOps - Cloud, SRE &amp; AI Systems Engineer</title>
-<meta name="description" content="Pindikuru Harshil Kumar - DevOps, Cloud & AI Systems Engineer. Reliability-constrained FinOps control plane, Terrakit intent-driven multi-cloud IaC planner, Azure automation, and DevSecOps." />
+<meta name="description" content="Pindikuru Harshil Kumar - DevOps, Cloud & AI Systems Engineer. Reliability-constrained FinOps control plane, Terrakit-IaC intent-driven multi-cloud IaC planner, Azure automation, and DevSecOps." />
 
 <!-- Theme applied before paint to prevent flash -->
 <script>
@@ -85,7 +85,7 @@
       <li><a href="#finops" class="nav-link">FinOps</a></li>
       <li><a href="#blog" class="nav-link">Blog</a></li>
       <li><a href="#experience" class="nav-link">Experience</a></li>
-      <li><a href="#terrakit" class="nav-link">Terrakit</a></li>
+      <li><a href="#terrakit" class="nav-link">Terrakit-IaC</a></li>
       <li><a href="#hackathons" class="nav-link">Hackathons</a></li>
       <li><a href="#skills" class="nav-link">Skills</a></li>
       <li><a href="#projects" class="nav-link">Projects</a></li>
@@ -262,7 +262,7 @@
           <div class="mindset-readout" id="mindsetReadout" aria-live="polite">
             <div class="mindset-readout__meta">
               <span class="mindset-phase-pill" id="mindsetPhaseBadge">Phase 01 · Friction</span>
-              <span class="mindset-readout__context" id="mindsetContext">Applied in: FinOps &amp; Terrakit</span>
+              <span class="mindset-readout__context" id="mindsetContext">Applied in: FinOps &amp; Terrakit-IaC</span>
             </div>
             <h3 id="mindsetHeadline">Spot what is repetitive, fragile, or quietly ignored</h3>
             <p id="mindsetDesc">Tickets usually treat symptoms. Whether it is cloud cost alerts nobody trusts or multi-cloud Terraform variables drifting across tiers, I look for the structural reason engineers hesitate.</p>
@@ -607,13 +607,17 @@
             <span class="shift-title__to">Choosing safe multi-cloud topologies isn't.</span>
           </h2>
           <p class="section-sub">
-            <strong>Terrakit</strong> is a constraint-driven multi-cloud IaC planner and portable AI Agent Skill.
+            <strong>Terrakit-IaC</strong> is a constraint-driven multi-cloud IaC planner and portable AI Agent Skill.
             Instead of letting LLMs hallucinate Terraform SKUs or hand-editing 40 variables per tier, teams declare
-            <em>cloud, security posture, budget cap, and availability</em>, and Terrakit deterministically plans a validated stack.
+            <em>cloud, security posture, budget cap, and availability</em>, and Terrakit-IaC deterministically plans a validated stack.
           </p>
         </div>
-        <div class="terrakit-head-cta">
-          <a href="https://github.com/Harshil-kumar-4/terrakit" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+        <div class="terrakit-head-cta" style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+          <a href="https://harshil-kumar-4.github.io/terrakit-iac/" target="_blank" rel="noopener noreferrer" class="btn btn--story-hero">
+            <span>Explore the Tool Story</span>
+            <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
+          </a>
+          <a href="https://github.com/Harshil-kumar-4/terrakit-iac" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
             <svg class="icon icon-sm"><use href="#i-github"/></svg> View on GitHub
           </a>
         </div>
@@ -630,21 +634,21 @@
           </ul>
         </div>
         <div class="contrast-card contrast-card--solve">
-          <p class="contrast-card__label"><svg class="icon icon-xs"><use href="#i-shield"/></svg> How Terrakit Solves It</p>
+          <p class="contrast-card__label"><svg class="icon icon-xs"><use href="#i-shield"/></svg> How Terrakit-IaC Solves It</p>
           <ul>
             <li><strong>Deterministic Constraint Engine (Python CLI):</strong> Evaluates a versioned cloud catalog against budget &amp; posture invariants, refusing to silently break security.</li>
             <li><strong>DRY Multi-Cloud Blueprints:</strong> Composable Terraform/OpenTofu + Terragrunt stacks driven by emitted <code>terraform.tfvars.json</code>.</li>
-            <li><strong>Portable Agent Skill (<code>SKILL.md</code>):</strong> Coding agents gather intent and invoke <code>terrakit plan</code> instead of guessing HCL.</li>
+            <li><strong>Portable Agent Skill (<code>SKILL.md</code>):</strong> Coding agents gather intent and invoke <code>terrakit-iac plan</code> instead of guessing HCL.</li>
           </ul>
         </div>
       </div>
 
-      <!-- Interactive Terrakit Day-0 Planner Simulator -->
+      <!-- Interactive Terrakit-IaC Day-0 Planner Simulator -->
       <div class="planner-sim reveal" data-reveal data-spotlight>
         <div class="planner-sim__controls">
-          <p class="console-eyebrow"><svg class="icon icon-xs"><use href="#i-sliders"/></svg> Interactive `terrakit plan` Simulator</p>
+          <p class="console-eyebrow"><svg class="icon icon-xs"><use href="#i-sliders"/></svg> Interactive `terrakit-iac plan` Simulator</p>
           <h3>Configure intent constraints</h3>
-          <p class="planner-sim__hint">Switch cloud, security posture, and monthly budget to see how Terrakit plans or vetoes a 3-tier topology.</p>
+          <p class="planner-sim__hint">Switch cloud, security posture, and monthly budget to see how Terrakit-IaC plans or vetoes a 3-tier topology.</p>
 
           <div class="control-group">
             <span class="control-label">Target Cloud</span>
@@ -673,7 +677,7 @@
 
           <div class="tk-cli-preview">
             <span class="tk-cli-preview__prompt">$</span>
-            <code id="tkCliCmd">terrakit plan --cloud azure --posture public_rapid --budget 150</code>
+            <code id="tkCliCmd">terrakit-iac plan --cloud azure --posture public_rapid --budget 150</code>
           </div>
         </div>
 
@@ -838,7 +842,7 @@
       <!-- Live Telemetry Inspector Bar -->
       <div class="skill-inspector reveal" data-reveal aria-live="polite">
         <span class="skill-inspector__tag" id="skillInspTag">STACK INSPECTOR</span>
-        <p class="skill-inspector__text" id="skillInspText">Hover or click any skill badge below to see how it connects to production infrastructure, FinOps, Terrakit, or DevSecOps.</p>
+        <p class="skill-inspector__text" id="skillInspText">Hover or click any skill badge below to see how it connects to production infrastructure, FinOps, Terrakit-IaC, or DevSecOps.</p>
       </div>
     </div>
 
@@ -857,10 +861,10 @@
             </div>
             <div class="pill-row">
               <button type="button" class="pill" data-usage="Zero-trust 3-tier VNets, App Services, Functions, Key Vault &amp; $13.4k+ rightsizing.">Azure</button>
-              <button type="button" class="pill" data-usage="Multi-cloud Terrakit blueprints, AWS Academy Architecting &amp; HashedIn provisioning.">AWS</button>
-              <button type="button" class="pill" data-usage="Terrakit hosting profile catalog, Cloud Run &amp; Cloud SQL multi-cloud topology planning.">GCP</button>
-              <button type="button" class="pill" data-usage="Modular multi-cloud stacks in Terrakit and reusable IaC templates at HashedIn.">Terraform</button>
-              <button type="button" class="pill" data-usage="Open-source IaC engine paired with Terrakit constraint-driven planning.">OpenTofu</button>
+              <button type="button" class="pill" data-usage="Multi-cloud Terrakit-IaC blueprints, AWS Academy Architecting &amp; HashedIn provisioning.">AWS</button>
+              <button type="button" class="pill" data-usage="Terrakit-IaC hosting profile catalog, Cloud Run &amp; Cloud SQL multi-cloud topology planning.">GCP</button>
+              <button type="button" class="pill" data-usage="Modular multi-cloud stacks in Terrakit-IaC and reusable IaC templates at HashedIn.">Terraform</button>
+              <button type="button" class="pill" data-usage="Open-source IaC engine paired with Terrakit-IaC constraint-driven planning.">OpenTofu</button>
               <button type="button" class="pill" data-usage="DRY multi-environment stack wrappers separating public_rapid &amp; enterprise_hardened.">Terragrunt</button>
               <button type="button" class="pill" data-usage="Modular Azure infrastructure provisioning for zero-trust 3-tier platforms at CoStrategix.">Bicep</button>
               <button type="button" class="pill" data-usage="Configuration management and repeatable Linux host automation.">Ansible</button>
@@ -913,7 +917,7 @@
             </div>
             <div class="pill-row">
               <button type="button" class="pill" data-usage="Multi-agent state graphs powering internal workflows, FinOps Control Plane &amp; InfraTwin AI.">LangGraph</button>
-              <button type="button" class="pill" data-usage="Portable SKILL.md interfaces teaching coding agents to call deterministic CLI tools like Terrakit.">Agent Skills</button>
+              <button type="button" class="pill" data-usage="Portable SKILL.md interfaces teaching coding agents to call deterministic CLI tools like Terrakit-IaC.">Agent Skills</button>
               <button type="button" class="pill" data-usage="AI observability, trace evaluation &amp; token efficiency tracking for agentic systems.">Langfuse</button>
               <button type="button" class="pill" data-usage="Live compute telemetry, metric profiling &amp; production health diagnostics.">Azure Monitor</button>
               <button type="button" class="pill" data-usage="Database deadlock RCA and crash-loop exception-log guardrails before rightsizing.">KQL</button>
@@ -938,7 +942,7 @@
               <span>Deterministic engines, platform scripting &amp; delivery pipelines</span>
             </div>
             <div class="pill-row">
-              <button type="button" class="pill" data-usage="Core language for FinOps Decimal engines, Terrakit CLI solver, scanner parsers &amp; incident bots.">Python</button>
+              <button type="button" class="pill" data-usage="Core language for FinOps Decimal engines, Terrakit-IaC CLI solver, scanner parsers &amp; incident bots.">Python</button>
               <button type="button" class="pill" data-usage="Deployment wrappers, CI automation scripts &amp; Linux operational tooling.">Bash / Shell</button>
               <button type="button" class="pill" data-usage="Multi-tenant FORCE ROW LEVEL SECURITY, FOCUS 1.4 billing schemas &amp; production DB tuning.">PostgreSQL</button>
               <button type="button" class="pill" data-usage="Reusable Task Groups, Bicep release pipelines &amp; automated security gates.">Azure DevOps</button>
@@ -1160,3 +1164,4 @@
 <script src="script.js"></script>
 </body>
 </html>
+

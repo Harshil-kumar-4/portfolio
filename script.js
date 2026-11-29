@@ -3,7 +3,7 @@
    Pure Vanilla JS (GitHub Pages Static Ready)
    Theme · Scroll Progress · Active Nav · Typing · Scroll Reveal ·
    Mindset Loop · FinOps Safety Simulator · Experience Filter ·
-   Terrakit Day-0 Planner · Spotlight Cards · Card Tilt · Copy Email
+   Terrakit-IaC Day-0 Planner · Spotlight Cards · Card Tilt · Copy Email
    ========================================================================== */
 
 (function () {
@@ -246,7 +246,7 @@
         short: "Notice",
         tag: "Friction",
         badge: "Phase 01 · Friction",
-        context: "Applied in: FinOps & Terrakit",
+        context: "Applied in: FinOps & Terrakit-IaC",
         headline: "Spot what is repetitive, fragile, or quietly ignored",
         desc: "Tickets usually treat symptoms. Whether it is cloud cost alerts nobody trusts or multi-cloud Terraform variables drifting across tiers, I look for the structural reason engineers hesitate.",
         example: "After manually reclaiming $13,400+ on Azure, I noticed static tools flag low CPU without checking if a service is in a crash loop."
@@ -266,10 +266,10 @@
         short: "Guardrails",
         tag: "Determinism",
         badge: "Phase 03 · Determinism",
-        context: "Applied in: FinOps Control Plane & Terrakit",
+        context: "Applied in: FinOps Control Plane & Terrakit-IaC",
         headline: "Separate AI reasoning from deterministic math and policy",
         desc: "LLMs are great at interpreting intent and reading logs, but terrible at financial arithmetic or enforcing security invariants. I put deterministic code and hard policy gates in charge of decisions.",
-        example: "In FinOps, fixed-point Decimal engines handle every dollar and an independent SRE gate holds veto power. In Terrakit, a Python solver enforces budget and posture rules."
+        example: "In FinOps, fixed-point Decimal engines handle every dollar and an independent SRE gate holds veto power. In Terrakit-IaC, a Python solver enforces budget and posture rules."
       },
       {
         step: "04",
@@ -279,7 +279,7 @@
         context: "Applied in: Production Guardrails",
         headline: "Question failure cases until the system fails closed",
         desc: "What happens when telemetry times out, a rollback is needed, or a budget cannot support enterprise hardening? A trustworthy system blocks safely instead of silently guessing.",
-        example: "If an Azure Monitor check returns 403 or times out, the FinOps gate outputs Inconclusive, never a silent pass. Terrakit vetoes infeasible security/budget combinations."
+        example: "If an Azure Monitor check returns 403 or times out, the FinOps gate outputs Inconclusive, never a silent pass. Terrakit-IaC vetoes infeasible security/budget combinations."
       }
     ];
 
@@ -492,7 +492,7 @@
           550: { feasible: true, cost: 285, fe: "Azure Static Web Apps (Std)", be: "App Service P1v3 (2 inst)", db: "PostgreSQL Flex D2s_v3", gr: "OIDC + Key Vault + Autoscale", note: "Balanced public Azure stack with zone-ready compute and managed Postgres headroom, staying well under the $550/mo ceiling." }
         },
         enterprise_hardened: {
-          150: { feasible: false, minCost: 390, fe: "Private Storage + Front Door", be: "App Service P1v3 (VNet)", db: "PostgreSQL Flex Private DNS", gr: "Private Endpoints + WAF + KMS", note: "CONSTRAINT VETO: enterprise_hardened on Azure requires VNet integration, Private Endpoints, and WAF (minimum ~$390/mo). Terrakit refuses to silently drop security controls; raise budget or switch to public_rapid." },
+          150: { feasible: false, minCost: 390, fe: "Private Storage + Front Door", be: "App Service P1v3 (VNet)", db: "PostgreSQL Flex Private DNS", gr: "Private Endpoints + WAF + KMS", note: "CONSTRAINT VETO: enterprise_hardened on Azure requires VNet integration, Private Endpoints, and WAF (minimum ~$390/mo). Terrakit-IaC refuses to silently drop security controls; raise budget or switch to public_rapid." },
           550: { feasible: true, cost: 465, fe: "Azure Front Door + WAF", be: "App Service P1v3 (VNet Int)", db: "PostgreSQL Flex + Private EP", gr: "Zero-Trust VNet + Managed ID + WAF", note: "Hardened zero-trust Azure topology validated within the $550/mo budget. All data paths isolated behind Private Endpoints with zero plaintext credentials." }
         }
       },
@@ -502,7 +502,7 @@
           550: { feasible: true, cost: 298, fe: "CloudFront + S3 Origin", be: "ECS Fargate (2 tasks)", db: "RDS Postgres db.t4g.medium", gr: "IAM OIDC + ALB + Secrets Mgr", note: "Production-ready public AWS stack with ECS Fargate task redundancy and managed RDS within the $550/mo cap." }
         },
         enterprise_hardened: {
-          150: { feasible: false, minCost: 410, fe: "CloudFront + AWS WAF", be: "Private ECS Fargate + NAT", db: "Multi-AZ RDS (Private Subnet)", gr: "Private VPC + WAF + KMS CMK", note: "CONSTRAINT VETO: enterprise_hardened on AWS requires private subnets, VPC endpoints/NAT, and WAF (minimum ~$410/mo). Terrakit blocks insecure silent downgrades and reports the closest valid tier." },
+          150: { feasible: false, minCost: 410, fe: "CloudFront + AWS WAF", be: "Private ECS Fargate + NAT", db: "Multi-AZ RDS (Private Subnet)", gr: "Private VPC + WAF + KMS CMK", note: "CONSTRAINT VETO: enterprise_hardened on AWS requires private subnets, VPC endpoints/NAT, and WAF (minimum ~$410/mo). Terrakit-IaC blocks insecure silent downgrades and reports the closest valid tier." },
           550: { feasible: true, cost: 488, fe: "CloudFront + AWS WAF", be: "ECS Fargate (Private Subnets)", db: "RDS Postgres Multi-AZ + KMS", gr: "Private VPC + WAF + IAM OIDC", note: "Hardened AWS topology validated under $550/mo with private subnets, KMS encryption, WAF edge protection, and short-lived OIDC credentials." }
         }
       },
@@ -522,7 +522,7 @@
       const plan = catalog[state.cloud][state.posture][state.budget];
       const avail = state.budget === "150" ? "dev_lean" : "prod_ha";
 
-      cliCmd.textContent = `terrakit plan --cloud ${state.cloud} --posture ${state.posture} --budget ${state.budget} --availability ${avail}`;
+      cliCmd.textContent = `terrakit-iac plan --cloud ${state.cloud} --posture ${state.posture} --budget ${state.budget} --availability ${avail}`;
       fe.textContent = plan.fe;
       be.textContent = plan.be;
       db.textContent = plan.db;
