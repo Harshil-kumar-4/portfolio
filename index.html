@@ -77,7 +77,7 @@
 <!-- ============ AMBIENT BACKGROUND ============ -->
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <div class="bg-layer" aria-hidden="true">
-  <div class="bg-grid"></div>
+  <canvas class="bg-particles" id="bgParticles"></canvas>
   <div class="bg-aurora bg-aurora--one"></div>
   <div class="bg-aurora bg-aurora--two"></div>
 </div>
@@ -94,10 +94,10 @@
       <li><a href="#experience" class="nav-link">Experience</a></li>
       <li><a href="#finops" class="nav-link">FinOps</a></li>
       <li><a href="#terrakit" class="nav-link">Terrakit-IaC</a></li>
+      <li><a href="#hackathons" class="nav-link">Hackathons</a></li>
       <li><a href="#projects" class="nav-link">Projects</a></li>
       <li><a href="#skills" class="nav-link">Skills</a></li>
       <li><a href="#blog" class="nav-link">Writing</a></li>
-      <li><a href="#hackathons" class="nav-link">Hackathons</a></li>
       <li><a href="#contact" class="nav-link">Contact</a></li>
       <li>
         <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--resume">
@@ -124,18 +124,11 @@
   <section class="hero" id="home">
     <div class="section-inner">
 
-      <div class="hero-top">
-        <p class="eyebrow">
-          <span class="pulse-dot" aria-hidden="true"></span>
-          Cloud Infrastructure · Applied AI · Platform Engineering · Bangalore, India
-        </p>
-      </div>
-
       <div class="hero-stage">
         <!-- Left: Identity & Thesis -->
         <div class="hero-identity">
           <h1 class="hero-name">Pindikuru<br/>Harshil Kumar</h1>
-          <p class="hero-title">Associate Software Engineer <span class="hero-title__divider">-</span> Cloud, Platform &amp; Applied AI Systems</p>
+          <p class="hero-title">Associate Software Engineer <span class="hero-title__divider">-</span> DevOps</p>
           <p class="hero-typed" aria-live="polite">
             <span class="hero-typed__prefix">//</span>
             <span id="typedRole"></span><span class="hero-typed__cursor" aria-hidden="true">|</span>
@@ -152,12 +145,6 @@
             </a>
             <a href="#finops" class="btn btn--ghost">
               Selected Work
-            </a>
-            <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
-              <svg class="icon icon-sm"><use href="#i-download"/></svg> Resume PDF
-            </a>
-            <a href="#contact" class="btn btn--ghost">
-              <svg class="icon icon-sm"><use href="#i-mail"/></svg> Contact
             </a>
           </div>
         </div>
@@ -400,146 +387,69 @@
     <div class="section-inner">
       <div class="section-head-row reveal" data-reveal>
         <div>
-          <p class="section-eyebrow">Selected Engineering Work 01 // Independent Product Initiative</p>
-          <h2 class="section-title shift-title">
-            <span class="shift-title__from">Every tool finds waste.</span>
-            <svg class="icon shift-title__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            <span class="sr-only">to</span>
-            <span class="shift-title__to">None prove what is safe to change.</span>
-          </h2>
+          <p class="section-eyebrow">Independent Product</p>
+          <h2 class="section-title">Cutting cloud cost safely takes more than a low CPU reading.</h2>
           <p class="section-sub">
-            An independent, reliability-constrained <strong>FinOps Execution Control Plane</strong> built from first principles.
-            It addresses the gap between identifying idle cloud spend and verifying whether a proposed optimization is safe for production.
+            <strong>FinOps Execution Control Plane</strong>, an independent system built to close the gap between spotting idle cloud spend and proving a change is safe to run.
           </p>
         </div>
         <div class="finops-pill-badge">
           <span class="badge badge--live">Independent Build · Private Codebase</span>
-          <span class="finops-pill-badge__note">Live walkthrough available on request</span>
         </div>
       </div>
 
-      <!-- Level-1 Non-Technical & Executive Brief -->
-      <div class="brief-strip reveal" data-reveal>
-        <div class="brief-item">
-          <span class="brief-item__label">The Problem</span>
-          <p>Cost tools flag low CPU and suggest downsizing without checking if a service is crash-looping or missing telemetry.</p>
-        </div>
-        <div class="brief-item">
-          <span class="brief-item__label">Why It Matters</span>
-          <p>Engineers ignore cost recommendations when they fear breaking production, leaving cloud waste unresolved.</p>
-        </div>
-        <div class="brief-item">
-          <span class="brief-item__label">What I Built</span>
-          <p>A 3-layer control plane separating AI reasoning from fixed-point Decimal math and a fail-closed SRE safety gate.</p>
-        </div>
-        <div class="brief-item">
-          <span class="brief-item__label">Current Status</span>
-          <p>Implemented prototype &amp; interactive microsite validated against a synthetic $220k/mo multi-cloud scenario.</p>
+      <div class="project-summary-grid reveal" data-reveal>
+        <article class="project-summary-item" data-spotlight>
+          <span class="brief-item__label">The problem</span>
+          <p>Cloud cost tools flag low CPU and recommend downsizing without checking whether a service is crash-looping or missing telemetry, so teams ignore the alerts.</p>
+        </article>
+        <article class="project-summary-item" data-spotlight>
+          <span class="brief-item__label">What I built</span>
+          <p>A control plane that separates workload investigation, fixed-point financial calculation, and independent SRE safety checks before any change is approved.</p>
+        </article>
+      </div>
+
+      <ul class="capability-list reveal" data-reveal aria-label="FinOps Control Plane key capabilities">
+        <li><svg class="icon icon-xs"><use href="#i-check"/></svg> AI-assisted investigation</li>
+        <li><svg class="icon icon-xs"><use href="#i-check"/></svg> Deterministic financial calculations</li>
+        <li><svg class="icon icon-xs"><use href="#i-check"/></svg> Independent SRE safety governance</li>
+      </ul>
+
+      <div class="status-note reveal" data-reveal>
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <div>
+          <strong>Status:</strong> Implemented end-to-end and previously deployed on Google Cloud to verify agent execution and usability (cloud resources spun down after testing to avoid idle hosting costs), packaged with a Python-driven Terraform CLI for flexible AWS, Azure, GCP, local, or private-cloud deployment.
         </div>
       </div>
 
-      <!-- Mandatory Synthetic-Data Disclosure -->
       <div class="disclosure-note reveal" data-reveal role="note">
         <svg class="icon icon-sm"><use href="#i-alert"/></svg>
         <div>
-          <strong>Demonstration Disclosure:</strong> Interactive demonstration using synthetic cloud and operational data. Production deployment and live-environment validation have not yet been performed.
+          <strong>Validation Scope:</strong> Evaluated on live cloud servers using production-scale synthetic telemetry (~$250k/mo simulated operational scale) to test agent behavior under load. Validation against live customer workloads has not yet been performed.
         </div>
       </div>
 
-      <!-- Interactive Safety Gate Simulator -->
-      <div class="sim-card reveal" data-reveal data-spotlight>
-        <div class="sim-card__top">
-          <div>
-            <p class="console-eyebrow">Interactive Control-Plane Preview (Synthetic Scenarios)</p>
-            <h3>Test how the fail-closed SRE Safety Gate decides</h3>
-            <p class="sim-card__sub">Pick a simulated workload scenario to watch the 3-layer contract evaluate it without trusting LLM arithmetic or blind CPU averages.</p>
-          </div>
-          <div class="sim-tabs" role="tablist" aria-label="FinOps workload scenarios">
-            <button type="button" class="sim-tab is-active" role="tab" aria-selected="true" data-finops-case="safe">
-              <span class="dot dot--emerald"></span> Healthy Idle Service
-            </button>
-            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-finops-case="crash">
-              <span class="dot dot--red"></span> Crash-Looping Service
-            </button>
-            <button type="button" class="sim-tab" role="tab" aria-selected="false" data-finops-case="blind">
-              <span class="dot dot--amber"></span> Telemetry Timeout (403)
-            </button>
-          </div>
+      <!-- Compact Simulator Showcase Card -->
+      <div class="sim-showcase reveal" data-reveal data-spotlight>
+        <div class="sim-showcase__copy">
+          <h3>Explore the Interactive Safety Simulator</h3>
+          <p>Explore how the fail-closed SRE Safety Gate evaluates workload health, telemetry uncertainty and cloud optimization decisions through dedicated interactive scenarios.</p>
         </div>
-
-        <!-- 5-Stage Animated Pipeline -->
-        <ol class="pipeline-strip" id="finopsPipeline">
-          <li class="pipe-node is-pass">
-            <span class="pipe-node__step">01</span>
-            <span class="pipe-node__title">Rollup &amp; Detect</span>
-            <span class="pipe-node__val" id="fpStep1">P95 CPU 9% · RAM 31%</span>
-          </li>
-          <li class="pipe-node is-pass">
-            <span class="pipe-node__step">02</span>
-            <span class="pipe-node__title">Decimal Pricing</span>
-            <span class="pipe-node__val" id="fpStep2">NUMERIC(24,9) · -$312/mo</span>
-          </li>
-          <li class="pipe-node is-pass" id="fpGateNode">
-            <span class="pipe-node__step">03</span>
-            <span class="pipe-node__title">Independent SRE Gate</span>
-            <span class="pipe-node__val" id="fpStep3">0 OOMs · SLO 99.98%</span>
-          </li>
-          <li class="pipe-node is-pass" id="fpExecNode">
-            <span class="pipe-node__step">04</span>
-            <span class="pipe-node__title">GitOps &amp; Canary</span>
-            <span class="pipe-node__val" id="fpStep4">PR + Inverse Rollback</span>
-          </li>
-          <li class="pipe-node is-pass" id="fpAuditNode">
-            <span class="pipe-node__step">05</span>
-            <span class="pipe-node__title">Invoice Outcome</span>
-            <span class="pipe-node__val" id="fpStep5">Simulated ($0.00 var)</span>
-          </li>
-        </ol>
-
-        <div class="sim-verdict" id="finopsVerdict" aria-live="polite">
-          <div class="sim-verdict__badge-wrap">
-            <span class="verdict-pill verdict-pill--approve" id="fpVerdictPill">APPROVED · A2 GITOPS PR</span>
-            <span class="sim-verdict__rule" id="fpRule">Contract: AI reasons · Decimal calculates · Safety gate holds veto</span>
-          </div>
-          <p id="fpVerdictText">Synthetic scenario: steady low utilization across 14 days with zero exception spikes and healthy memory headroom. Deterministic Decimal engine prices the step-down; CI runs preflight, canary, and inverse rollback protection.</p>
-        </div>
-      </div>
-
-      <!-- 3-Layer Contract Pillars -->
-      <div class="contract-grid reveal" data-reveal>
-        <article class="contract-card" data-spotlight>
-          <span class="contract-card__num">01 // REASONING</span>
-          <h3>Bounded Domain Agents</h3>
-          <p>Seven single-purpose agents inspect topologies, anomalies, and JIT exception logs, reading compressed rollups instead of dumping raw time-series into prompts.</p>
-        </article>
-        <article class="contract-card" data-spotlight>
-          <span class="contract-card__num">02 // DETERMINISM</span>
-          <h3>Zero LLM Financial Math</h3>
-          <p>Fixed-point <code>Decimal</code> pricing engines, MILP commitment optimization, and FOCUS 1.4 <code>InvoiceDetail</code> reconciliation down to $0.00 variance in synthetic billing tests.</p>
-        </article>
-        <article class="contract-card" data-spotlight>
-          <span class="contract-card__num">03 // SAFETY VETO</span>
-          <h3>Fail-Closed Governance</h3>
-          <p>Independent SRE gates enforce SLO error budgets, guest RAM floors, and crash-loop blocks. Blocking is a first-class success outcome; missing data fails closed.</p>
-        </article>
-      </div>
-
-      <!-- Eye-Catching Story CTA + Private Demo Request -->
-      <div class="finops-spotlight-cta reveal" data-reveal>
-        <div class="finops-spotlight-cta__copy">
-          <p class="console-eyebrow">Level-2 Technical Deep Dive // Architecture &amp; Failure Modes</p>
-          <h3>Explore the full FinOps Control Plane product story.</h3>
-          <p>The dedicated showcase walks through the architecture, safety gates, synthetic-data scenarios, and design trade-offs while keeping the private implementation protected.</p>
-        </div>
-        <div class="finops-spotlight-cta__actions">
-          <a href="https://harshil-kumar-4.github.io/FinOps-story/" target="_blank" rel="noopener noreferrer" class="btn btn--story-hero">
-            <span>Explore the Product Story</span>
-            <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
-          </a>
-          <a href="#contact" class="btn btn--ghost" id="requestDemoBtn">
-            <svg class="icon icon-sm"><use href="#i-terminal"/></svg> Request Live Walkthrough
+        <div class="sim-showcase__action">
+          <a href="https://harshil-kumar-4.github.io/FinOps-story/#live-simulator" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            Try the Live Simulator <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
           </a>
         </div>
+      </div>
+
+      <div class="section-actions reveal" data-reveal>
+        <a href="https://harshil-kumar-4.github.io/FinOps-story/" target="_blank" rel="noopener noreferrer" class="btn btn--story-hero">
+          <span>Explore the Product Story</span>
+          <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
+        </a>
+        <a href="#contact" class="btn btn--ghost" id="requestDemoBtn">
+          <svg class="icon icon-sm"><use href="#i-terminal"/></svg> Request Technical Walkthrough
+        </a>
       </div>
     </div>
   </section>
@@ -549,230 +459,154 @@
     <div class="section-inner">
       <div class="section-head-row reveal" data-reveal>
         <div>
-          <p class="section-eyebrow">Selected Engineering Work 02 // Open-Source Platform Tool</p>
-          <h2 class="section-title shift-title">
-            <span class="shift-title__from">Generating HCL is solved.</span>
-            <svg class="icon shift-title__arrow" aria-hidden="true"><use href="#i-arrow-right"/></svg>
-            <span class="sr-only">to</span>
-            <span class="shift-title__to">Choosing safe multi-cloud topologies isn't.</span>
-          </h2>
-          <p class="section-sub">
-            <strong>Terrakit-IaC</strong> is an open-source, constraint-driven multi-cloud IaC planner and portable AI Agent Skill.
-            Instead of letting LLMs guess Terraform SKUs or hand-editing 40 variables per tier, teams declare
-            <em>cloud, security posture, budget cap, and availability</em>, and Terrakit-IaC deterministically plans a validated stack.
-          </p>
+          <p class="section-eyebrow">Open-Source Tool</p>
+          <h2 class="section-title">Choosing a safe multi-cloud topology before writing any Terraform.</h2>
         </div>
-        <div class="terrakit-head-cta" style="display: flex; gap: 0.85rem; align-items: center; flex-wrap: wrap;">
+        <div class="terrakit-head-cta">
           <a href="https://harshil-kumar-4.github.io/terrakit-iac/" target="_blank" rel="noopener noreferrer" class="btn btn--story-hero">
-            <span>Explore Story &amp; Docs</span>
+            <span>Explore Terrakit-IaC</span>
             <svg class="icon icon-sm"><use href="#i-arrow-right"/></svg>
           </a>
+          <a href="https://github.com/Harshil-kumar-4/terrakit-iac" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">
+            <svg class="icon icon-sm"><use href="#i-github"/></svg> GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Problem Statement (FinOps-matched editorial card) -->
+      <article class="project-summary-item terrakit-problem reveal" data-reveal data-spotlight>
+        <span class="brief-item__label">The problem</span>
+        <p>AI-generated infrastructure and manual configuration workflows can produce inconsistent cloud architectures, violate security requirements or exceed budgets.</p>
+      </article>
+
+      <!-- Centered Interactive CLI Session Replica -->
+      <div class="terminal-sample terminal-sample--centered reveal" data-reveal data-spotlight aria-label="Terrakit-IaC interactive CLI session output">
+        <div class="terminal-sample__bar" aria-hidden="true">
+          <span class="terminal-dots"><i></i><i></i><i></i></span>
+          <span class="terminal-sample__title">terrakit-iac interactive</span>
+          <span class="terminal-sample__spacer"></span>
+        </div>
+        <div class="terminal-sample__body terminal-cli">
+          <div class="cli-header">
+            <span class="cli-violet">◆</span> <span class="cli-cyan">terrakit-iac</span> <span class="cli-muted">· interactive session</span>
+          </div>
+          <div class="cli-divider" aria-hidden="true"></div>
+          <ul class="cli-lines">
+            <li><span class="cli-green">✓</span> <span class="cli-text">Target cloud provider</span> <span class="cli-amber">GCP</span> <span class="cli-muted">· Cloud Run v2 + Cloud SQL</span></li>
+            <li><span class="cli-green">✓</span> <span class="cli-text">Security posture</span> <span class="cli-amber">enterprise_hardened</span> <span class="cli-muted">· Private Endpoints, Managed WAF</span></li>
+            <li><span class="cli-green">✓</span> <span class="cli-text">Availability tier</span> <span class="cli-amber">balanced</span> <span class="cli-muted">· Always-warm API, Single-AZ DB</span></li>
+            <li class="cli-prompt-line"><span class="cli-violet">▸</span> <span class="cli-text">Monthly budget ceiling (USD)</span></li>
+            <li class="cli-input-val">500</li>
+          </ul>
+          <div class="cli-result">
+            <div class="cli-feasible"><span class="cli-dot-green">●</span> <span class="cli-green-bold">FEASIBLE</span> <span class="cli-muted">Estimated: $320.00/mo | Budget: $500.00/mo</span></div>
+            <div class="cli-purple">Writing artifacts to ./out ... Done.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Asymmetric 2-Column Details: What Terrakit Does (wide) + Key Capabilities (compact) -->
+      <div class="terrakit-split reveal" data-reveal>
+        <article class="project-summary-item terrakit-does" data-spotlight>
+          <span class="brief-item__label">What Terrakit does</span>
+          <p>Terrakit-IaC evaluates infrastructure intent against deterministic cloud, budget, security and availability constraints before generating structured planning artifacts.</p>
+        </article>
+        <article class="project-summary-item terrakit-caps" data-spotlight>
+          <span class="brief-item__label">Key capabilities</span>
+          <ul class="capability-list capability-list--vertical">
+            <li><svg class="icon icon-xs"><use href="#i-check"/></svg> Deterministic Python CLI</li>
+            <li><svg class="icon icon-xs"><use href="#i-check"/></svg> Multi-cloud infrastructure planning</li>
+            <li><svg class="icon icon-xs"><use href="#i-check"/></svg> Terraform/OpenTofu and Terragrunt</li>
+            <li><svg class="icon icon-xs"><use href="#i-check"/></svg> Portable AI Agent Skill</li>
+          </ul>
+        </article>
+      </div>
+
+      <!-- Eye-Catching Open-Source Community Callout -->
+      <div class="community-spotlight reveal" data-reveal data-spotlight>
+        <div class="community-spotlight__copy">
+          <span class="badge badge--live">Open-Source · Contributions Welcome</span>
+          <p>Released as an open-source project for cloud and DevOps engineers to explore, test, report edge cases and contribute improvements.</p>
+        </div>
+        <div class="community-spotlight__action">
           <a href="https://github.com/Harshil-kumar-4/terrakit-iac" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-            <svg class="icon icon-sm"><use href="#i-github"/></svg> View on GitHub
+            <svg class="icon icon-sm"><use href="#i-github"/></svg> View repository on GitHub <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
           </a>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Level-1 Non-Technical & Executive Brief -->
-      <div class="brief-strip reveal" data-reveal>
-        <div class="brief-item">
-          <span class="brief-item__label">The Problem</span>
-          <p>Copy-pasting prod IaC wastes dev budget, while quick dev scripts leak public endpoints or let AI agents guess SKUs.</p>
-        </div>
-        <div class="brief-item">
-          <span class="brief-item__label">Why It Matters</span>
-          <p>Teams need repeatable Day-0 cloud topologies that respect both cost ceilings and security invariants across clouds.</p>
-        </div>
-        <div class="brief-item">
-          <span class="brief-item__label">What I Built</span>
-          <p>A deterministic Python CLI solver, composable Terraform/OpenTofu + Terragrunt stacks, and a portable <code>SKILL.md</code>.</p>
-        </div>
-        <div class="brief-item">
-          <span class="brief-item__label">Current Status</span>
-          <p>Public open-source release with interactive microsite, CLI planner, and multi-cloud hosting catalog.</p>
-        </div>
-      </div>
+  <!-- ============ 03C. HACKATHONS & APPLIED PROTOTYPES ============ -->
+  <section class="hackathons" id="hackathons">
+    <div class="section-inner">
+      <p class="section-eyebrow reveal" data-reveal>Applied Prototypes</p>
+      <h2 class="section-title reveal" data-reveal>Hackathons &amp; Applied Prototypes</h2>
+      <p class="section-sub reveal" data-reveal>Rapid builds exploring customer domain requirements and AI-assisted cloud tooling.</p>
 
-      <!-- Pain vs Solution Contrast -->
-      <div class="contrast-grid reveal" data-reveal>
-        <div class="contrast-card contrast-card--pain">
-          <p class="contrast-card__label"><svg class="icon icon-xs"><use href="#i-alert"/></svg> The Day-0 Infrastructure Pain</p>
-          <ul>
-            <li>Copy-pasting prod Terraform into dev burns budget on idle NAT gateways and multi-AZ databases.</li>
-            <li>Hacking a quick dev stack leaks public endpoints and plaintext secrets into production.</li>
-            <li>Asking an AI coding agent to "deploy to AWS/Azure" invents inconsistent layouts with hallucinated SKUs.</li>
-          </ul>
-        </div>
-        <div class="contrast-card contrast-card--solve">
-          <p class="contrast-card__label"><svg class="icon icon-xs"><use href="#i-shield"/></svg> How Terrakit-IaC Solves It</p>
-          <ul>
-            <li><strong>Deterministic Constraint Engine (Python CLI):</strong> Evaluates a versioned cloud catalog against budget &amp; posture invariants, refusing to silently break security.</li>
-            <li><strong>DRY Multi-Cloud Blueprints:</strong> Composable Terraform/OpenTofu + Terragrunt stacks driven by emitted <code>terraform.tfvars.json</code>.</li>
-            <li><strong>Portable Agent Skill (<code>SKILL.md</code>):</strong> Coding agents gather intent and invoke <code>terrakit-iac plan</code> instead of guessing HCL.</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Interactive Terrakit-IaC Day-0 Planner Simulator -->
-      <div class="planner-sim reveal" data-reveal data-spotlight>
-        <div class="planner-sim__controls">
-          <p class="console-eyebrow"><svg class="icon icon-xs"><use href="#i-sliders"/></svg> Interactive `terrakit-iac plan` Simulator</p>
-          <h3>Configure intent constraints</h3>
-          <p class="planner-sim__hint">Switch cloud, security posture, and monthly budget to see how Terrakit-IaC plans or vetoes a 3-tier topology.</p>
-
-          <div class="control-group">
-            <span class="control-label">Target Cloud</span>
-            <div class="seg-group" data-tk-group="cloud">
-              <button type="button" class="seg-btn is-active" data-tk-val="azure">Azure</button>
-              <button type="button" class="seg-btn" data-tk-val="aws">AWS</button>
-              <button type="button" class="seg-btn" data-tk-val="gcp">GCP</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="control-label">Security Posture</span>
-            <div class="seg-group" data-tk-group="posture">
-              <button type="button" class="seg-btn is-active" data-tk-val="public_rapid">public_rapid</button>
-              <button type="button" class="seg-btn" data-tk-val="enterprise_hardened">enterprise_hardened</button>
-            </div>
-          </div>
-
-          <div class="control-group">
-            <span class="control-label">Monthly Budget Cap</span>
-            <div class="seg-group" data-tk-group="budget">
-              <button type="button" class="seg-btn is-active" data-tk-val="150">$150 / mo (dev_lean)</button>
-              <button type="button" class="seg-btn" data-tk-val="550">$550 / mo (prod_ha)</button>
-            </div>
-          </div>
-
-          <div class="tk-cli-preview">
-            <span class="tk-cli-preview__prompt">$</span>
-            <code id="tkCliCmd">terrakit-iac plan --cloud azure --posture public_rapid --budget 150</code>
-          </div>
-        </div>
-
-        <div class="planner-sim__output" id="tkOutput" aria-live="polite">
-          <div class="tk-out-head">
-            <span class="verdict-pill verdict-pill--approve" id="tkStatusPill">PLAN FEASIBLE · VALIDATED</span>
-            <span class="tk-cost" id="tkEstCost">Est. $118 / mo</span>
-          </div>
-
-          <p class="tk-rationale" id="tkRationale">
-            Selected lean Azure topology within the $150/mo cap. Private endpoints omitted per <code>public_rapid</code> posture; Managed Identity and Key Vault secrets remain enforced by default.
-          </p>
-
-          <div class="tk-topology" id="tkTopology">
-            <div class="tk-tier">
-              <span class="tk-tier__name">Frontend</span>
-              <span class="tk-tier__svc" id="tkFrontend">Azure Static Web Apps (Free/Std)</span>
-            </div>
-            <div class="tk-tier">
-              <span class="tk-tier__name">Backend</span>
-              <span class="tk-tier__svc" id="tkBackend">App Service B1 (Linux)</span>
-            </div>
-            <div class="tk-tier">
-              <span class="tk-tier__name">Database</span>
-              <span class="tk-tier__svc" id="tkDatabase">PostgreSQL Flex Burstable B1ms</span>
-            </div>
-            <div class="tk-tier">
-              <span class="tk-tier__name">Guardrails</span>
-              <span class="tk-tier__svc" id="tkGuardrails">OIDC + Key Vault + HTTPS Only</span>
-            </div>
-          </div>
-
-          <pre class="tk-json"><code id="tkJsonOut">{
-  "cloud": "azure",
-  "posture": "public_rapid",
-  "availability": "dev_lean",
-  "private_endpoints": false,
-  "waf_enabled": false,
-  "estimated_monthly_usd": 118
-}</code></pre>
-        </div>
-      </div>
-
-      <!-- 3-Layer Architecture Strip -->
-      <div class="tk-layers reveal" data-reveal>
-        <div class="tk-layer">
-          <span class="tk-layer__tag">Layer 01</span>
-          <h4>Python Constraint Engine</h4>
-          <p>Catalog-driven solver with hard budget &amp; security posture gates, with zero LLM pricing guesses.</p>
-        </div>
-        <div class="tk-layer">
-          <span class="tk-layer__tag">Layer 02</span>
-          <h4>Composable OpenTofu / Terraform</h4>
-          <p>DRY multi-cloud modules with Terragrunt stacks; re-plan intent instead of rewriting HCL.</p>
-        </div>
-        <div class="tk-layer">
-          <span class="tk-layer__tag">Layer 03</span>
-          <h4>Portable Agent Skill (SKILL.md)</h4>
-          <p>Drop-in skill for Claude Code, Cursor &amp; Antigravity to safely plan &amp; validate cloud stacks.</p>
-        </div>
-      </div>
-
-      <!-- Open-Source & Community Participation Bar -->
-      <div class="community-bar reveal" data-reveal>
-        <p class="community-bar__copy">
-          <strong>Open-Source &amp; Community Feedback:</strong> Terrakit-IaC is released publicly for cloud and DevOps engineers to test, inspect catalog assumptions, report edge cases, and propose improvements.
-        </p>
-        <div class="community-bar__actions">
-          <a href="https://github.com/Harshil-kumar-4/terrakit-iac" target="_blank" rel="noopener noreferrer" class="btn btn--small">
-            <svg class="icon icon-xs"><use href="#i-github"/></svg> Repository
-          </a>
-          <a href="https://github.com/Harshil-kumar-4/terrakit-iac/issues" target="_blank" rel="noopener noreferrer" class="btn btn--small">
-            <svg class="icon icon-xs"><use href="#i-alert"/></svg> Issues &amp; Feedback
-          </a>
-          <a href="https://harshil-kumar-4.github.io/terrakit-iac/" target="_blank" rel="noopener noreferrer" class="btn btn--small">
-            <svg class="icon icon-xs"><use href="#i-external"/></svg> Documentation &amp; Story
-          </a>
-        </div>
-      </div>
-
-      <!-- Selected Engineering Work 03 & 04: Hackathon & Prototype Systems -->
-      <div class="selected-proto-band reveal" data-reveal>
-        <div class="selected-proto-band__head">
-          <div>
-            <p class="console-eyebrow">Selected Engineering Work 03 &amp; 04 // Hackathon Prototypes</p>
-            <h3>Customer-Domain &amp; Agentic Cloud Prototypes</h3>
-          </div>
-          <a href="#hackathons" class="btn btn--small">Full Problem Discovery &amp; Team Context <svg class="icon icon-xs"><use href="#i-arrow-right"/></svg></a>
-        </div>
-
-        <div class="selected-proto-grid">
-          <article class="proto-card" data-spotlight>
-            <div>
-              <div class="proto-card__meta">
-                <span class="badge badge--live">03 · Azentio AI Hackathon 2026</span>
+      <div class="hack-stack">
+        <!-- Azentio AI Hackathon 2026 -->
+        <article class="hack-row reveal" data-reveal>
+          <div class="hack-row__main">
+            <div class="hack-card__head">
+              <div class="hack-card__badges">
+                <span class="badge badge--live">Azentio AI Hackathon 2026</span>
                 <span class="badge badge--accent">Team Build</span>
               </div>
-              <h4>AI Reporting &amp; Configuration Studio</h4>
-              <p>Unified enterprise reporting studio ingesting Lending, ERP, and AML feeds with AI-assisted schema mapping and data-quality quarantine. Individually researched Azentio's Islamic banking domain beyond the prompt to add Islamic Finance Awareness.</p>
+              <span class="hack-card__icon"><svg class="icon"><use href="#i-compass"/></svg></span>
             </div>
-            <div class="proto-card__links">
+            <h3>AI Reporting &amp; Configuration Studio</h3>
+            <p class="hack-card__desc">
+              Built with a hackathon team for enterprise reporting across Lending, ERP, and AML systems. The studio ingests CSV, Excel, JSON, and PDF feeds with AI-assisted schema mapping, human review, data-quality quarantine with no silent drops, live KPI dashboards, regulatory templates, and natural-language BI.
+            </p>
+            <div class="tag-row">
+              <span>Enterprise AI</span><span>Schema Mapping</span><span>Data Quarantine</span><span>Islamic Finance</span><span>Lending · ERP · AML</span>
+            </div>
+            <div class="hack-card__links">
               <a href="https://github.com/AzentioHackathon-2026/AI-Reporting-Configuration-Studio-boomers" target="_blank" rel="noopener noreferrer" class="btn btn--small">
                 <svg class="icon icon-xs"><use href="#i-github"/></svg> GitHub Repository
               </a>
-              <a href="#hackathons" class="btn btn--small">Read Domain Story</a>
             </div>
-          </article>
+          </div>
+          <div class="hack-highlight">
+            <span class="hack-highlight__label">Beyond the Spec</span>
+            <p>
+              The problem statement only described generic banking reports, but researching Azentio's core ERP and financial products revealed their strong focus on Islamic banking. I translated those unstated domain rules into the reporting model, terminology, and UI compliance flows so the prototype fit the organization's real operating context.
+            </p>
+          </div>
+        </article>
 
-          <article class="proto-card" data-spotlight>
-            <div>
-              <div class="proto-card__meta">
-                <span class="badge badge--accent">04 · Lyzr AI Hackathon</span>
+        <!-- Lyzr AI Hackathon -->
+        <article class="hack-row reveal" data-reveal>
+          <div class="hack-row__main">
+            <div class="hack-card__head">
+              <div class="hack-card__badges">
+                <span class="badge badge--accent">Lyzr AI Hackathon</span>
                 <span class="badge badge--live">Top 50 Finalist</span>
               </div>
-              <h4>InfraTwin AI - Agentic Cloud OS Prototype</h4>
-              <p>AI-driven infrastructure design and simulation prototype built with LangGraph and React Flow, converting natural-language architecture prompts into visual cloud topologies, JSON blueprints, and simulated drift-recovery workflows.</p>
+              <span class="hack-card__icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
             </div>
-            <div class="proto-card__links">
+            <h3>InfraTwin AI</h3>
+            <p class="hack-card__desc">
+              Built an AI-driven infrastructure design and simulation prototype with LangGraph and React Flow. It turns natural-language architecture prompts into interactive cloud topologies and structured JSON blueprints, paired with drift detection and self-healing workflow simulations.
+            </p>
+            <div class="tag-row">
+              <span>LangGraph</span><span>React Flow</span><span>JSON Blueprints</span><span>Drift Detection</span><span>Self-Healing</span>
+            </div>
+            <div class="hack-card__links">
               <a href="https://twin-forge-fresh-link-952m.architect.space/" target="_blank" rel="noopener noreferrer" class="btn btn--small">
                 <svg class="icon icon-xs"><use href="#i-external"/></svg> Live Demo
               </a>
-              <a href="#hackathons" class="btn btn--small">Reliability Mechanics</a>
+              <span class="hack-card__note">Enable sample data in the interface to explore</span>
             </div>
-          </article>
-        </div>
+          </div>
+          <div class="hack-highlight">
+            <span class="hack-highlight__label">Simulation Scope</span>
+            <p>
+              Included state drift-detection checks and automated recovery workflow simulations to test how the topology responds during mock cloud resource outages.
+            </p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -1055,85 +889,6 @@
     </div>
   </section>
 
-  <!-- ============ 07. HACKATHONS & PROBLEM DISCOVERY ============ -->
-  <section class="hackathons" id="hackathons">
-    <div class="section-inner">
-      <p class="section-eyebrow reveal" data-reveal>Hackathons &amp; Additional Achievements</p>
-      <h2 class="section-title reveal" data-reveal>Domain Investigation &amp; Rapid Builds</h2>
-      <p class="section-sub reveal" data-reveal>Investigating customer context beyond the immediate specification and translating domain requirements into working software under tight deadlines.</p>
-
-      <div class="hack-stack">
-        <!-- Azentio AI Hackathon 2026 -->
-        <article class="hack-row reveal" data-reveal>
-          <div class="hack-row__main">
-            <div class="hack-card__head">
-              <div class="hack-card__badges">
-                <span class="badge badge--live">Azentio AI Hackathon 2026</span>
-                <span class="badge badge--accent">Team Build · Domain Investigation</span>
-              </div>
-              <span class="hack-card__icon"><svg class="icon"><use href="#i-compass"/></svg></span>
-            </div>
-            <h3>AI Reporting &amp; Configuration Studio</h3>
-            <p class="hack-card__desc">
-              As part of a hackathon team, we built a unified enterprise reporting studio ingesting heterogeneous CSV, Excel, JSON, and PDF feeds across
-              <strong>Lending, ERP, and AML</strong> systems, combining AI-assisted schema mapping with human review,
-              data-quality quarantine (no silent drops), live KPI dashboards, regulatory templates, and natural-language BI.
-            </p>
-            <div class="tag-row">
-              <span>Enterprise AI</span><span>Schema Mapping</span><span>Data Quarantine</span><span>Islamic Finance Domain</span><span>Lending · ERP · AML</span>
-            </div>
-            <div class="hack-card__links">
-              <a href="https://github.com/AzentioHackathon-2026/AI-Reporting-Configuration-Studio-boomers" target="_blank" rel="noopener noreferrer" class="btn btn--small">
-                <svg class="icon icon-xs"><use href="#i-github"/></svg> GitHub Repository
-              </a>
-            </div>
-          </div>
-          <div class="hack-highlight">
-            <span class="hack-highlight__label">My Individual Contribution · Beyond the Spec</span>
-            <p>
-              Azentio serves Islamic banking institutions, yet the challenge statement only listed generic banking capabilities.
-              I researched Sharia-compliant finance policies and engineered <strong>Islamic Finance Awareness</strong> directly into the reporting and compliance model, aligning our team's solution with the customer's actual operating domain.
-            </p>
-          </div>
-        </article>
-
-        <!-- Lyzr AI Hackathon -->
-        <article class="hack-row reveal" data-reveal>
-          <div class="hack-row__main">
-            <div class="hack-card__head">
-              <div class="hack-card__badges">
-                <span class="badge badge--accent">Lyzr AI Hackathon</span>
-                <span class="badge badge--live">Top 50 Finalist</span>
-              </div>
-              <span class="hack-card__icon"><svg class="icon"><use href="#i-trophy"/></svg></span>
-            </div>
-            <h3>InfraTwin AI - Agentic Cloud OS Prototype</h3>
-            <p class="hack-card__desc">
-              Built an AI-driven infrastructure design and simulation prototype using <strong>LangGraph</strong> and
-              <strong>React Flow</strong>, converting natural-language architecture prompts into interactive visual cloud
-              topologies and structured JSON blueprints.
-            </p>
-            <div class="tag-row">
-              <span>LangGraph</span><span>React Flow</span><span>JSON Blueprints</span><span>Drift Detection</span><span>Self-Healing</span>
-            </div>
-            <div class="hack-card__links">
-              <a href="https://twin-forge-fresh-link-952m.architect.space/" target="_blank" rel="noopener noreferrer" class="btn btn--small">
-                <svg class="icon icon-xs"><use href="#i-external"/></svg> Live Demo
-              </a>
-            </div>
-          </div>
-          <div class="hack-highlight">
-            <span class="hack-highlight__label">Reliability Mechanics</span>
-            <p>
-              Implemented continuous state drift-detection logic and automated self-healing workflow simulations to demonstrate
-              automated recovery during mock cloud resource outages.
-            </p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ 08. EDUCATION & CERTIFICATIONS ============ -->
   <section class="certifications" id="certifications">
     <div class="section-inner">
@@ -1206,10 +961,18 @@
   <section class="contact" id="contact">
     <div class="section-inner">
       <p class="section-eyebrow reveal" data-reveal>Get in Touch</p>
-      <h2 class="section-title reveal" data-reveal>Let's connect on engineering problems or roles.</h2>
-      <p class="section-sub reveal" data-reveal>Open to Cloud, Platform, Applied AI, Solutions, and Forward Deployed Engineering roles - or reach out to discuss Terrakit-IaC or request a walkthrough of the FinOps Control Plane.</p>
+      <h2 class="section-title reveal" data-reveal>Contact</h2>
+      <p class="section-sub reveal" data-reveal>Open to Cloud &amp; Platform Engineering, Applied AI Engineering, and Forward Deployed Engineering roles.</p>
 
-      <div class="contact-layout reveal" data-reveal>
+      <div class="contact-walkthrough-row reveal" data-reveal data-spotlight id="walkthroughRow">
+        <p>Reach out to discuss Terrakit-IaC or request a private technical walkthrough of the FinOps Control Plane.</p>
+        <a href="mailto:harshilkumarpindikuru@gmail.com?subject=FinOps%20Control%20Plane%20-%20Technical%20Walkthrough%20Request&amp;body=Hi%20Harshil%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20like%20to%20request%20a%20technical%20walkthrough%20of%20the%20FinOps%20Control%20Plane." class="btn btn--primary btn--walkthrough" id="walkthroughMailBtn" data-email="harshilkumarpindikuru@gmail.com">
+          <svg class="icon icon-sm" id="walkthroughBtnIcon"><use href="#i-mail"/></svg>
+          <span class="walkthrough-btn__label">Request Walkthrough via Email</span>
+        </a>
+      </div>
+
+      <div class="contact-layout contact-layout--centered reveal" data-reveal>
         <div class="contact-card" data-spotlight>
           <div class="contact-row">
             <a href="mailto:harshilkumarpindikuru@gmail.com" class="contact-row__main">
@@ -1246,16 +1009,6 @@
             <svg class="icon icon-sm contact-row__ext"><use href="#i-download"/></svg>
           </a>
         </div>
-
-        <aside class="walkthrough-card" id="walkthroughCard" data-spotlight>
-          <span class="badge badge--live">Walkthrough Available</span>
-          <h3>Want a walkthrough of the FinOps Control Plane?</h3>
-          <p>Because the FinOps Control Plane repository is private, I walk through the UI, deterministic Decimal pricing engine, fail-closed SRE safety gate, and synthetic FOCUS 1.4 reconciliation scenarios directly on a call.</p>
-          <a href="mailto:harshilkumarpindikuru@gmail.com?subject=FinOps%20Control%20Plane%20-%20Live%20Walkthrough%20Request&body=Hi%20Harshil%2C%0A%0AI%20came%20across%20your%20portfolio%20and%20would%20love%20to%20schedule%20a%20walkthrough%20of%20your%20FinOps%20Control%20Plane." class="btn btn--primary btn--walkthrough" id="walkthroughMailBtn" data-email="harshilkumarpindikuru@gmail.com">
-            <svg class="icon icon-sm" id="walkthroughBtnIcon"><use href="#i-mail"/></svg>
-            <span class="walkthrough-btn__label">Request Walkthrough via Email</span>
-          </a>
-        </aside>
       </div>
     </div>
   </section>
@@ -1265,12 +1018,6 @@
 <!-- ============ FOOTER ============ -->
 <footer class="footer">
   <div class="footer-inner">
-    <div class="footer-socials">
-      <a href="https://github.com/Harshil-kumar-4/portfolio" target="_blank" rel="noopener noreferrer" aria-label="Portfolio source on GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
-      <a href="https://www.linkedin.com/in/harshil-kumar-pindikuru-267b12250/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
-      <a href="mailto:harshilkumarpindikuru@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
-      <a href="https://harshils.hashnode.dev/" target="_blank" rel="noopener noreferrer" aria-label="Blog"><svg class="icon"><use href="#i-rss"/></svg></a>
-    </div>
     <p class="footer-copy">Pindikuru Harshil Kumar · Cloud Infrastructure, Platform &amp; Applied AI · <span id="footerYear">2026</span></p>
   </div>
 </footer>

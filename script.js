@@ -15,6 +15,7 @@
 
   function init() {
     initThemeToggle();
+    initParticles();
     initScrollProgress();
     initNavbarScroll();
     initActiveNav();
@@ -54,6 +55,157 @@
       localStorage.setItem("theme", isDark ? "dark" : "light");
       reflectState();
     });
+  }
+
+  /* ------------------------------------------------------------------------
+     MINIMAL AMBIENT PARTICLE FIELD (ZERO-DEPENDENCY CANVAS)
+     ------------------------------------------------------------------------ */
+  function initParticles() {
+    const canvas = document.getElementById("bgParticles");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let particles = [];
+    let rafId = null;
+    const pointer = { x: -9999, y: -9999, active: false };
+
+    function createParticles() {
+      const area = width * height;
+      const count = Math.max(22, Math.min(64, Math.round(area / 26000)));
+      particles = Array.from({ length: count }, (_, idx) => {
+        const speed = 0.14 + Math.random() * 0.22;
+        const angle = Math.random() * Math.PI * 2;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          r: 1.15 + Math.random() * 1.15,
+          isEmerald: idx % 3 === 0,
+          phase: Math.random() * Math.PI * 2,
+          twinkle: 0.006 + Math.random() * 0.01
+        };
+      });
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      createParticles();
+      if (prefersReducedMotion) drawFrame(false);
+    }
+
+    function drawFrame(advance) {
+      ctx.clearRect(0, 0, width, height);
+      const isDark = document.documentElement.classList.contains("dark");
+      const cyanRgb = isDark ? "56, 189, 248" : "14, 165, 233";
+      const emeraldRgb = isDark ? "34, 197, 94" : "16, 185, 129";
+      const linkDist = width < 640 ? 95 : 130;
+      const linkDistSq = linkDist * linkDist;
+      const maxLinkAlpha = isDark ? 0.11 : 0.09;
+      const baseDotAlpha = isDark ? 0.34 : 0.28;
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (advance) {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.phase += p.twinkle;
+
+          if (p.x < -12) p.x = width + 12;
+          else if (p.x > width + 12) p.x = -12;
+          if (p.y < -12) p.y = height + 12;
+          else if (p.y > height + 12) p.y = -12;
+        }
+
+        const rgb = p.isEmerald ? emeraldRgb : cyanRgb;
+        const alpha = baseDotAlpha + Math.sin(p.phase) * 0.14;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${rgb}, ${alpha.toFixed(3)})`;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const dx = p.x - q.x;
+          const dy = p.y - q.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < linkDistSq) {
+            const strength = 1 - Math.sqrt(dSq) / linkDist;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = `rgba(${cyanRgb}, ${(strength * maxLinkAlpha).toFixed(3)})`;
+            ctx.lineWidth = 0.75;
+            ctx.stroke();
+          }
+        }
+
+        if (pointer.active) {
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const dSq = dx * dx + dy * dy;
+          const pointerRange = 145;
+          if (dSq < pointerRange * pointerRange) {
+            const strength = 1 - Math.sqrt(dSq) / pointerRange;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(pointer.x, pointer.y);
+            ctx.strokeStyle = `rgba(${emeraldRgb}, ${(strength * (isDark ? 0.16 : 0.12)).toFixed(3)})`;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function loop() {
+      drawFrame(true);
+      rafId = requestAnimationFrame(loop);
+    }
+
+    resize();
+
+    let resizeTimer = null;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(resize, 160);
+    });
+
+    if (!window.matchMedia("(hover: none)").matches) {
+      window.addEventListener("mousemove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      document.addEventListener("mouseleave", () => {
+        pointer.active = false;
+      });
+    }
+
+    if (prefersReducedMotion) {
+      const themeBtn = document.getElementById("themeToggle");
+      if (themeBtn) themeBtn.addEventListener("click", () => setTimeout(() => drawFrame(false), 0));
+      return;
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      } else if (!rafId) {
+        loop();
+      }
+    });
+
+    loop();
   }
 
   /* ------------------------------------------------------------------------
@@ -663,7 +815,7 @@
      ------------------------------------------------------------------------ */
   function initWalkthroughHighlight() {
     const btn = document.getElementById("requestDemoBtn");
-    const card = document.getElementById("walkthroughCard");
+    const card = document.getElementById("walkthroughRow") || document.getElementById("walkthroughCard");
     if (!btn || !card) return;
 
     btn.addEventListener("click", () => {
