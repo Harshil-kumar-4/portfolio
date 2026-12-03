@@ -147,10 +147,10 @@
     if (!el) return;
 
     const roles = [
-      "DevOps & Cloud-AI Systems Engineer",
-      "FinOps Control Plane Architect",
-      "Platform & Intent-Driven IaC Builder",
-      "Site Reliability & DevSecOps Engineer",
+      "Cloud Infrastructure & Platform Engineering",
+      "Applied AI & Deterministic Guardrails",
+      "SRE Telemetry & DevSecOps Automation",
+      "Customer-Oriented Technical Problem Solving",
     ];
 
     if (prefersReducedMotion) {
@@ -248,7 +248,7 @@
         badge: "Phase 01 · Friction",
         context: "Applied in: FinOps & Terrakit-IaC",
         headline: "Spot what is repetitive, fragile, or quietly ignored",
-        desc: "Tickets usually treat symptoms. Whether it is cloud cost alerts nobody trusts or multi-cloud Terraform variables drifting across tiers, I look for the structural reason engineers hesitate.",
+        desc: "Operational issues often point to structural gaps. Whether it is cloud cost alerts nobody trusts or multi-cloud Terraform variables drifting across tiers, I look for the underlying reason engineers hesitate.",
         example: "After manually reclaiming $13,400+ on Azure, I noticed static tools flag low CPU without checking if a service is in a crash loop."
       },
       {
@@ -258,8 +258,8 @@
         badge: "Phase 02 · First Principles",
         context: "Applied in: Azentio Hackathon & SRE RCA",
         headline: "Understand the real domain constraint before writing code",
-        desc: "AI makes generating code cheap, which makes building the wrong thing faster than ever. I slow down to map actual customer constraints, failure modes, and domain rules first.",
-        example: "At the Azentio Hackathon, I researched Islamic banking compliance rules beyond the prompt and baked Islamic Finance Awareness directly into the reporting engine."
+        desc: "Generating code quickly makes it easy to build the wrong thing faster. I map actual customer constraints, failure modes, and domain rules before committing to an implementation.",
+        example: "At the Azentio Hackathon, I researched Islamic banking compliance rules beyond the prompt and integrated Islamic Finance Awareness into the reporting model."
       },
       {
         step: "03",
@@ -392,11 +392,11 @@
 
     const scenarios = {
       safe: {
-        steps: ["P95 CPU 9% · RAM 31%", "NUMERIC(24,9) · -$312/mo", "0 OOMs · SLO 99.98%", "PR + Inverse Rollback", "Realized ($0.00 var)"],
+        steps: ["P95 CPU 9% · RAM 31%", "NUMERIC(24,9) · -$312/mo", "0 OOMs · SLO 99.98%", "PR + Inverse Rollback", "Simulated ($0.00 var)"],
         classes: ["is-pass", "is-pass", "is-pass"],
         pillText: "APPROVED · A2 GITOPS PR",
         pillClass: "verdict-pill verdict-pill--approve",
-        verdict: "Steady low utilization across 14 days with zero exception spikes and healthy memory headroom. Deterministic Decimal engine prices the step-down; customer CI runs preflight, canary, and inverse rollback protection."
+        verdict: "Synthetic scenario: steady low utilization across 14 days with zero exception spikes and healthy memory headroom. Deterministic Decimal engine prices the step-down; CI runs preflight, canary, and inverse rollback protection."
       },
       crash: {
         steps: ["P95 CPU 6% · RAM 84%", "NUMERIC(24,9) · -$480/mo", "VETO · 47 OOMKills/hr", "Blocked Before PR", "Recorded: Block/NoChange"],
