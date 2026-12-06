@@ -10,7 +10,7 @@
 <meta property="og:title" content="Pindikuru Harshil Kumar - Cloud Infrastructure, Platform &amp; Applied AI Engineer" />
 <meta property="og:description" content="Building practical systems at the intersection of cloud infrastructure, applied AI, and platform engineering. Experience at CoStrategix and HashedIn, FinOps Control Plane, and open-source Terrakit-IaC." />
 <meta property="og:url" content="https://harshil-kumar-4.github.io/portfolio/" />
-<meta property="og:image" content="https://harshil-kumar-4.github.io/portfolio/profile.jpg" />
+<meta property="og:image" content="https://harshil-kumar-4.github.io/portfolio/assets/profile.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Pindikuru Harshil Kumar - Cloud, Platform &amp; Applied AI Engineer" />
 <meta name="twitter:description" content="Cloud infrastructure, applied AI, and platform engineering portfolio, experience, and open-source work." />
@@ -91,16 +91,27 @@
     </a>
 
     <ul class="nav-menu" id="navMenu">
-      <li><a href="#experience" class="nav-link">Experience</a></li>
-      <li><a href="#finops" class="nav-link">FinOps</a></li>
-      <li><a href="#terrakit" class="nav-link">Terrakit-IaC</a></li>
-      <li><a href="#hackathons" class="nav-link">Hackathons</a></li>
-      <li><a href="#projects" class="nav-link">Projects</a></li>
-      <li><a href="#skills" class="nav-link">Skills</a></li>
-      <li><a href="#blog" class="nav-link">Writing</a></li>
-      <li><a href="#contact" class="nav-link">Contact</a></li>
+      <li class="nav-index" id="navIndex">
+        <button type="button" class="nav-index__btn" id="navIndexBtn" aria-expanded="false" aria-controls="navIndexDropdown">
+          <span>Index</span>
+          <svg class="icon icon-xs nav-index__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+        </button>
+        <div class="nav-index__dropdown" id="navIndexDropdown" role="menu" aria-label="Page sections">
+          <a href="#home" class="nav-index__item" role="menuitem"><span class="nav-index__num">01</span>Overview</a>
+          <a href="#experience" class="nav-index__item" role="menuitem"><span class="nav-index__num">02</span>Experience</a>
+          <a href="#finops" class="nav-index__item" role="menuitem"><span class="nav-index__num">03</span>FinOps Control Plane</a>
+          <a href="#terrakit" class="nav-index__item" role="menuitem"><span class="nav-index__num">04</span>Terrakit-IaC</a>
+          <a href="#hackathons" class="nav-index__item" role="menuitem"><span class="nav-index__num">05</span>Hackathons</a>
+          <a href="#projects" class="nav-index__item" role="menuitem"><span class="nav-index__num">06</span>Foundational Projects</a>
+          <a href="#skills" class="nav-index__item" role="menuitem"><span class="nav-index__num">07</span>Technical Skills</a>
+          <a href="#blog" class="nav-index__item" role="menuitem"><span class="nav-index__num">08</span>Technical Writing</a>
+          <a href="#certifications" class="nav-index__item" role="menuitem"><span class="nav-index__num">09</span>Certifications &amp; Badges</a>
+          <a href="#education" class="nav-index__item" role="menuitem"><span class="nav-index__num">10</span>Education</a>
+          <a href="#contact" class="nav-index__item" role="menuitem"><span class="nav-index__num">11</span>Contact</a>
+        </div>
+      </li>
       <li>
-        <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--resume">
+        <a href="assets/HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--resume">
           <svg class="icon icon-sm"><use href="#i-download"/></svg> Resume
         </a>
       </li>
@@ -156,7 +167,7 @@
           <div class="orbit-glow" aria-hidden="true"></div>
 
           <div class="portrait-frame">
-            <img src="profile.jpg" alt="Pindikuru Harshil Kumar - Cloud Infrastructure, Platform and Applied AI Engineer" class="portrait-img" width="480" height="480" />
+            <img src="assets/profile.jpg" alt="Pindikuru Harshil Kumar - Cloud Infrastructure, Platform and Applied AI Engineer" class="portrait-img" width="480" height="480" />
             <span class="portrait-status">
               <span class="pulse-dot" aria-hidden="true"></span> CoStrategix · DevOps &amp; Cloud-AI
             </span>
@@ -178,7 +189,7 @@
             <span class="orbit-bubble__label">Blog</span>
           </a>
 
-          <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--resume" aria-label="Download Resume PDF">
+          <a href="assets/HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--resume" aria-label="Download Resume PDF">
             <svg class="icon"><use href="#i-download"/></svg>
             <span class="orbit-bubble__label">Resume</span>
           </a>
@@ -186,6 +197,11 @@
           <a href="#contact" class="orbit-bubble orbit-bubble--mail" aria-label="Contact Harshil">
             <svg class="icon"><use href="#i-mail"/></svg>
             <span class="orbit-bubble__label">Contact</span>
+          </a>
+
+          <a href="https://learn.microsoft.com/api/credentials/share/en-us/Harshil-Kumar/630AF8F3C622A00E?sharingId=584F515EF0F1B0F2" target="_blank" rel="noopener noreferrer" class="orbit-bubble orbit-bubble--az104" aria-label="Microsoft Certified: Azure Administrator Associate (AZ-104)">
+            <img src="assets/az-104-badge.png" alt="AZ-104 Badge" class="orbit-bubble__badge-img" width="20" height="20" />
+            <span class="orbit-bubble__label">AZ-104</span>
           </a>
         </div>
       </div>
@@ -893,27 +909,30 @@
   <section class="certifications" id="certifications">
     <div class="section-inner">
       <p class="section-eyebrow reveal" data-reveal>Verified Credentials</p>
-      <h2 class="section-title reveal" data-reveal>Certifications</h2>
+      <h2 class="section-title reveal" data-reveal>Certifications &amp; Badges</h2>
 
+      <!-- Featured Certification: AZ-104 -->
+      <article class="cert-featured reveal" data-reveal data-spotlight>
+        <div class="cert-featured__head">
+          <div class="cert-featured__title-wrap">
+            <span class="cert-featured__sub">Featured Role-Based Certification // Microsoft</span>
+            <h3>Microsoft Certified: Azure Administrator Associate</h3>
+          </div>
+          <a href="https://learn.microsoft.com/api/credentials/share/en-us/Harshil-Kumar/630AF8F3C622A00E?sharingId=584F515EF0F1B0F2" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
+            Verify Credential <svg class="icon icon-sm"><use href="#i-arrow-up-right"/></svg>
+          </a>
+        </div>
+        <div class="cert-featured__media">
+          <img src="assets/az-104-badge.png" alt="Microsoft Certified: Azure Administrator Associate (AZ-104) Badge" class="cert-featured__img" width="120" height="120" loading="lazy" />
+          <p class="cert-featured__note">
+            Validates hands-on administration of Azure identities, governance, storage, compute, virtual networking, and monitoring in cloud environments.
+          </p>
+        </div>
+      </article>
+
+      <!-- Other Certificates -->
+      <h3 class="cert-subhead reveal" data-reveal>Other Certificates</h3>
       <div class="cert-grid">
-        <a href="https://www.credly.com/badges/4429060c-81f4-43d0-96bf-41c98db24343" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
-          <span class="cert-card__badge"><svg class="icon"><use href="#i-award"/></svg></span>
-          <div>
-            <h3>AWS Cloud Architecting</h3>
-            <p>AWS Academy Graduate</p>
-          </div>
-          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
-        </a>
-
-        <a href="https://www.credly.com/badges/9c86501b-9aec-48b9-a614-466bda512033" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
-          <span class="cert-card__badge"><svg class="icon"><use href="#i-award"/></svg></span>
-          <div>
-            <h3>AWS Cloud Foundations</h3>
-            <p>AWS Academy Graduate</p>
-          </div>
-          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
-        </a>
-
         <a href="https://coursera.org/verify/J889OZOORASR" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
           <span class="cert-card__badge"><svg class="icon"><use href="#i-shield"/></svg></span>
           <div>
@@ -928,6 +947,28 @@
           <div>
             <h3>Docker Fundamentals</h3>
             <p>Coursera / LearnKarts</p>
+          </div>
+          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
+        </a>
+      </div>
+
+      <!-- Badges -->
+      <h3 class="cert-subhead reveal" data-reveal>Badges</h3>
+      <div class="cert-grid">
+        <a href="https://www.credly.com/badges/4429060c-81f4-43d0-96bf-41c98db24343" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
+          <span class="cert-card__badge"><svg class="icon"><use href="#i-award"/></svg></span>
+          <div>
+            <h3>AWS Cloud Architecting</h3>
+            <p>AWS Academy Graduate Badge</p>
+          </div>
+          <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
+        </a>
+
+        <a href="https://www.credly.com/badges/9c86501b-9aec-48b9-a614-466bda512033" target="_blank" rel="noopener noreferrer" class="cert-card reveal" data-reveal data-spotlight>
+          <span class="cert-card__badge"><svg class="icon"><use href="#i-award"/></svg></span>
+          <div>
+            <h3>AWS Cloud Foundations</h3>
+            <p>AWS Academy Graduate Badge</p>
           </div>
           <svg class="icon icon-sm cert-card__ext"><use href="#i-arrow-up-right"/></svg>
         </a>
@@ -1003,7 +1044,7 @@
             <span class="contact-row__text">harshils.hashnode.dev</span>
             <svg class="icon icon-sm contact-row__ext"><use href="#i-arrow-up-right"/></svg>
           </a>
-          <a href="HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-row">
+          <a href="assets/HarshilKumar_Pindikuru_resume.pdf" target="_blank" rel="noopener noreferrer" class="contact-row">
             <span class="contact-row__icon"><svg class="icon"><use href="#i-download"/></svg></span>
             <span class="contact-row__text">Download Resume (PDF)</span>
             <svg class="icon icon-sm contact-row__ext"><use href="#i-download"/></svg>

@@ -241,7 +241,7 @@
   }
 
   function initActiveNav() {
-    const links = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+    const links = Array.from(document.querySelectorAll('.nav-link[href^="#"], .nav-index__item[href^="#"]'));
     if (!links.length || !("IntersectionObserver" in window)) return;
 
     const map = new Map();
@@ -282,13 +282,40 @@
       if (icon) icon.querySelector("use").setAttribute("href", isOpen ? "#i-x" : "#i-menu");
     });
 
-    menu.querySelectorAll(".nav-link").forEach((link) => {
+    menu.querySelectorAll(".nav-link, .nav-index__item").forEach((link) => {
       link.addEventListener("click", () => {
         menu.classList.remove("is-open");
         toggle.setAttribute("aria-expanded", "false");
         if (icon) icon.querySelector("use").setAttribute("href", "#i-menu");
       });
     });
+
+    const navIndex = document.getElementById("navIndex");
+    const navIndexBtn = document.getElementById("navIndexBtn");
+    if (navIndex && navIndexBtn) {
+      function closeIndex() {
+        navIndex.classList.remove("is-open");
+        navIndexBtn.setAttribute("aria-expanded", "false");
+      }
+
+      navIndexBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const isOpen = navIndex.classList.toggle("is-open");
+        navIndexBtn.setAttribute("aria-expanded", String(isOpen));
+      });
+
+      navIndex.querySelectorAll(".nav-index__item").forEach((item) => {
+        item.addEventListener("click", closeIndex);
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!navIndex.contains(e.target)) closeIndex();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeIndex();
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
