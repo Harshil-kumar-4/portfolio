@@ -924,6 +924,167 @@ html:not(.dark) .icon-moon { display: block; }
 .editorial-item:hover .editorial-media-pill { transform: translateY(-2px); border-color: var(--accent-cyan); }
 
 /* ==========================================================================
+   03B. VISUAL LEARNING LABS - INTERACTIVE SERIES COMPANIONS
+   ========================================================================== */
+.lab-featured {
+  margin-top: 1.75rem;
+  padding: 2rem;
+  border-radius: 22px;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--accent-cyan) 7%, var(--bg-surface)), color-mix(in srgb, var(--accent-emerald) 5%, var(--bg-surface)));
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card), var(--glow-cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+  overflow: hidden;
+  transition: border-color var(--dur-med), transform var(--dur-med), box-shadow var(--dur-med);
+}
+.lab-featured:hover {
+  transform: translateY(-2px);
+}
+.lab-featured__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.lab-featured__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+.lab-featured__icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: rgba(56, 189, 248, 0.12);
+  color: var(--accent-cyan-text);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+}
+.lab-featured__title {
+  font-size: clamp(1.42rem, 2.5vw, 1.9rem);
+  line-height: 1.18;
+}
+.lab-featured__quote {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--accent-cyan-text);
+  padding-left: 1rem;
+  border-left: 2.5px solid var(--accent-emerald);
+}
+.lab-featured__desc {
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  max-width: 78ch;
+}
+
+.lab-layers-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: 16px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border);
+}
+.lab-layers-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-tertiary);
+}
+.lab-layers-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+.lab-layer-chip {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  transition: border-color var(--dur-fast), transform var(--dur-fast), background var(--dur-fast);
+}
+.lab-layer-chip:hover {
+  border-color: var(--accent-cyan);
+  background: color-mix(in srgb, var(--accent-cyan) 10%, var(--bg-surface));
+  transform: translateY(-2px);
+}
+.lab-layer-chip__num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-cyan-text);
+  flex-shrink: 0;
+}
+.lab-layer-chip__name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lab-featured__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+.labs-upcoming {
+  margin-top: 1.25rem;
+  padding: 1.35rem 1.6rem;
+  border-radius: 18px;
+  background: var(--bg-surface);
+  border: 1px dashed var(--border-strong);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+.labs-upcoming__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent-amber);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.32);
+  flex-shrink: 0;
+}
+.labs-upcoming__copy {
+  flex: 1;
+  min-width: 260px;
+}
+.labs-upcoming__copy h3 {
+  font-size: 1.05rem;
+  margin-bottom: 0.25rem;
+}
+.labs-upcoming__copy p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.58;
+}
+
+/* ==========================================================================
    04. EXPERIENCE TIMELINE
    ========================================================================== */
 .timeline { position: relative; padding-left: 2.2rem; }
@@ -1327,7 +1488,7 @@ html:not(.dark) .icon-moon { display: block; }
   .hero-orbit-wrap { max-width: 360px; margin-top: 0.5rem; }
   .mindset-grid { grid-template-columns: 1fr; gap: 2rem; }
   .pipeline-strip, .brief-strip { grid-template-columns: repeat(2, 1fr); }
-  .contract-grid, .tk-layers, .projects-grid { grid-template-columns: 1fr 1fr; }
+  .contract-grid, .tk-layers, .projects-grid, .lab-layers-grid { grid-template-columns: 1fr 1fr; }
   .planner-sim, .contrast-grid, .hack-row, .contact-layout, .editorial-item, .editorial-item--flip, .selected-proto-grid, .terrakit-split { grid-template-columns: 1fr; }
   .editorial-item--flip .editorial-item__media { order: 2; }
   .finops-pill-badge { align-items: flex-start; }
@@ -1360,7 +1521,10 @@ html:not(.dark) .icon-moon { display: block; }
   .skills-stack { padding-bottom: 4.25rem; }
   .skill-layer__inner { grid-template-columns: 1fr; padding: 1.5rem 1.2rem; }
   .skill-layer__rail { flex-direction: row; align-items: center; justify-content: flex-start; border-right: 0; border-bottom: 1px solid var(--border); padding: 0 0 0.75rem 0; }
-  .pipeline-strip, .brief-strip, .contract-grid, .tk-layers, .tk-topology, .projects-grid, .cert-grid, .exp-impact-strip, .project-summary-grid { grid-template-columns: 1fr; }
+  .pipeline-strip, .brief-strip, .contract-grid, .tk-layers, .tk-topology, .projects-grid, .cert-grid, .exp-impact-strip, .project-summary-grid, .lab-layers-grid { grid-template-columns: 1fr; }
+  .lab-featured { padding: 1.4rem; }
+  .lab-featured__actions, .editorial-actions { width: 100%; }
+  .lab-featured__actions .btn, .editorial-actions .btn { width: 100%; }
   .edu-card { flex-direction: column; align-items: flex-start; }
   .orbit-bubble { padding: 0.45rem 0.68rem; }
   .orbit-bubble__label { font-size: 0.68rem; }
